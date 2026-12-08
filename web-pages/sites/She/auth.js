@@ -354,21 +354,6 @@
         position: relative;
         box-sizing: border-box;
       ">
-        <!-- Header Heart Icon -->
-        <div style="
-          width: 58px;
-          height: 58px;
-          border-radius: 50%;
-          background: rgba(233, 154, 178, 0.15);
-          border: 1px solid rgba(248, 200, 220, 0.3);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 1.75rem;
-          margin-bottom: 1rem;
-          animation: sheHeartBeat 2.5s infinite ease-in-out;
-        ">💖</div>
-
         <h2 style="
           font-family: 'Outfit', sans-serif;
           font-size: 1.6rem;
@@ -378,7 +363,7 @@
           background: linear-gradient(135deg, #F8C8DC 0%, #E28458 50%, #F4D58D 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
-        ">SHE VAULT</h2>
+        ">TIRAMISU VAULT</h2>
 
         <p style="
           font-size: 0.825rem;
