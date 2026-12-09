@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Ugesh Ragavan — Official Portfolio Gateway & Interactive Bento Hub. 4+ Years Data Engineer (Azure, Databricks, PySpark) & Creative Artist." />
+  <meta name="author" content="Ugesh Ragavan" />
+  <title>Ugesh Ragavan // Engineer &amp; Creator Hub</title>
+  <link rel="shortcut icon" href="images/fav.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: rgba(14, 19, 32, 0.8);
+      --surface-solid: #0e1320;
+      --surface-hover: rgba(22, 30, 48, 0.92);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --cyan: #00d2ff;
+      --blue: #2563eb;
+      --orange: #ff7b00;
+      --pink: #ff007f;
+      --violet: #a855f7;
+      --lime: #39ff14;
+      --gold: #ffb703;
+      --spotify: #1db954;
+      --text: #f8fafc;
+      --text-secondary: #a8b5cb;
+      --text-muted: #6c7a96;
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius-sm: 11px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --theme-glow-1: rgba(0, 210, 255, 0.36);
+      --theme-glow-2: rgba(255, 0, 127, 0.28);
+    }
+
+    body[data-mood="engineer"] {
+      --theme-glow-1: rgba(0, 210, 255, 0.5);
+      --theme-glow-2: rgba(37, 99, 235, 0.38);
+    }
+
+    body[data-mood="creator"] {
+      --theme-glow-1: rgba(255, 123, 0, 0.48);
+      --theme-glow-2: rgba(255, 0, 127, 0.42);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* ── Interactive 3D Ambient Canvas & Vivid Reactive Atmosphere ── */
+    #scene3d {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(0, 210, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 90% 72% at 50% 15%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 72% at 50% 15%, #000 35%, transparent 100%);
+    }
+
+    .atmo-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.65s var(--ease);
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .atmo-orb-1 {
+      width: 580px;
+      height: 580px;
+      top: -170px;
+      left: -130px;
+      background: radial-gradient(circle, var(--theme-glow-1), transparent 70%);
+    }
+
+    .atmo-orb-2 {
+      width: 560px;
+      height: 560px;
+      bottom: -170px;
+      right: -120px;
+      background: radial-gradient(circle, var(--theme-glow-2), transparent 70%);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(32px, 24px) scale(1.08); }
+    }
+
+    /* ── Top Utility Command Bar ── */
+    header.command-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(5, 7, 14, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .command-bar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      height: 62px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.04rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 12px var(--lime);
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .ist-clock {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      padding-left: 12px;
+      border-left: 1px solid var(--border);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Persona Lens Segmented Control */
+    .lens-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+    }
+
+    .lens-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.22s var(--spring);
+    }
+
+    .lens-btn:hover { color: #ffffff; }
+
+    .lens-btn.active {
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.25), rgba(168, 85, 247, 0.28));
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.45), 0 0 16px rgba(0, 210, 255, 0.2);
+    }
+
+    .lens-btn.active[data-lens="engineer"] {
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.3), rgba(37, 99, 235, 0.35));
+      box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.65), 0 0 16px rgba(0, 210, 255, 0.28);
+    }
+
+    .lens-btn.active[data-lens="creator"] {
+      background: linear-gradient(135deg, rgba(255, 123, 0, 0.34), rgba(255, 0, 127, 0.32));
+      box-shadow: inset 0 0 0 1px rgba(255, 123, 0, 0.65), 0 0 16px rgba(255, 123, 0, 0.28);
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: var(--font-body);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s var(--spring);
+    }
+
+    .cmd-trigger:hover {
+      border-color: var(--cyan);
+      color: #ffffff;
+      background: rgba(0, 210, 255, 0.14);
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.24);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(0, 210, 255, 0.16);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      color: #e0f7ff;
+    }
+
+    .zerog-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(168, 85, 247, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      color: #d8b4fe;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s var(--spring);
+    }
+
+    .zerog-btn:hover {
+      border-color: var(--violet);
+      color: #ffffff;
+      background: rgba(168, 85, 247, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .zerog-btn.active {
+      border-color: var(--cyan);
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.3), rgba(168, 85, 247, 0.38));
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+    }
+
+    /* ── Main Wide Container ── */
+    main.hub-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 34px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* Cursor Spotlight Glass Card */
+    .spot-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: border-color 0.24s var(--ease), transform 0.28s var(--spring), box-shadow 0.28s var(--ease), opacity 0.28s var(--ease);
+    }
+
+    .spot-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--mx, -400px) var(--my, -400px),
+        var(--spot-color, rgba(0, 210, 255, 0.18)),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.24s var(--ease);
+      z-index: 1;
+    }
+
+    .spot-card:hover::after {
+      opacity: 1;
+    }
+
+    .spot-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Lens Dimming */
+    [data-persona].lens-dimmed {
+      opacity: 0.3;
+      filter: saturate(0.5);
+      transform: scale(0.985);
+    }
+
+    /* ── HERO: Profile Command + Iconic 3D Pop-Out Dual-Persona Cards ── */
+    .hero-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 24px;
+      align-items: stretch;
+      overflow: visible;
+    }
+
+    .profile-hero {
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 210, 255, 0.14), transparent 52%),
+        radial-gradient(circle at 92% 95%, rgba(255, 0, 127, 0.12), transparent 52%),
+        rgba(13, 18, 30, 0.84);
+      border-color: rgba(0, 210, 255, 0.24);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .profile-hero:hover {
+      border-color: rgba(0, 210, 255, 0.48);
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar-btn {
+      position: relative;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      border-radius: 50%;
+    }
+
+    .avatar-ring {
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--violet), var(--pink));
+      box-shadow: 0 0 28px rgba(0, 210, 255, 0.38);
+      transition: transform 0.35s var(--spring), box-shadow 0.3s var(--ease);
+    }
+
+    .avatar-btn:hover .avatar-ring {
+      transform: scale(1.07) rotate(-4deg);
+      box-shadow: 0 0 38px rgba(255, 0, 127, 0.48);
+    }
+
+    .avatar-img {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #090d18;
+      display: block;
+    }
+
+    /* Classic Fun Neon Lime Status Badge */
+    .hire-badge {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #06130b;
+      border: 1.5px solid var(--lime);
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      box-shadow: 0 0 14px rgba(57, 255, 20, 0.45);
+    }
+
+    .hire-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lime);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.9vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      background: linear-gradient(110deg, #ffffff 15%, #b8eeff 75%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verified-svg {
+      color: var(--cyan);
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.6));
+    }
+
+    .profile-role-line {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--cyan);
+    }
+
+    .profile-bio {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 48ch;
+    }
+
+    .profile-bio strong.eng-hl {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .profile-bio strong.cre-hl {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+    }
+
+    .meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 2px 4px;
+    }
+
+    .meta-val {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .meta-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-dock {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #00d2ff 0%, #2563eb 55%, #7c3aed 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(0, 210, 255, 0.34);
+      transition: transform 0.24s var(--spring), box-shadow 0.24s var(--ease);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(0, 210, 255, 0.52);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s var(--spring);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 210, 255, 0.12);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 210, 255, 0.18);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       ICONIC 3D POP-OUT ENGINEER & CREATOR CHARACTER CARDS
+       - Card backdrop tilts backwards into a 3D isometric floor pedestal
+       - Character artwork physically bursts OUT above the top edge
+       - 3D hinged neon nameplate swings open downward from the bottom edge
+       ═══════════════════════════════════════════════════════════════════════ */
+    .persona-stage {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      padding: 24px 0 42px;
+      overflow: visible;
+      align-items: center;
+    }
+
+    .pop-card {
+      position: relative;
+      display: block;
+      height: 315px;
+      text-decoration: none;
+      color: #ffffff;
+      cursor: pointer;
+      overflow: visible;
+      perspective: 700px;
+      transition: opacity 0.28s var(--ease), filter 0.28s var(--ease), transform 0.28s var(--ease);
+      z-index: 2;
+    }
+
+    .pop-card:hover,
+    .pop-card:focus-visible {
+      z-index: 20;
+    }
+
+    /* 1. The Tilting 3D Isometric Floor / Pedestal Card Background */
+    .pop-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      transform-origin: bottom center;
+      transition: transform 0.45s var(--spring), box-shadow 0.4s var(--ease), border-color 0.35s var(--ease), filter 0.35s var(--ease);
+      z-index: 1;
+    }
+
+    /* Holographic blueprint grid inside the tilting floor */
+    .pop-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+      opacity: 0.45;
+      transition: opacity 0.35s var(--ease);
+    }
+
+    /* Diagonal neon sheen sweep */
+    .pop-bg::after {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(125deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+      transform: translateX(-65%);
+      transition: transform 0.7s var(--ease);
+    }
+
+    .pop-card:hover .pop-bg::after,
+    .pop-card:focus-visible .pop-bg::after {
+      transform: translateX(65%);
+    }
+
+    .pop-engineer .pop-bg {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(0, 210, 255, 0.52) 0%, rgba(14, 116, 144, 0.25) 45%, transparent 72%),
+        linear-gradient(160deg, #072942 0%, #091326 55%, #062138 100%);
+      border: 2px solid rgba(0, 210, 255, 0.55);
+      box-shadow:
+        0 18px 42px rgba(0, 210, 255, 0.22),
+        inset 0 0 36px rgba(0, 210, 255, 0.16);
+    }
+
+    .pop-creator .pop-bg {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 123, 0, 0.52) 0%, rgba(255, 0, 127, 0.26) 46%, transparent 72%),
+        linear-gradient(160deg, #3c1705 0%, #190913 55%, #31100a 100%);
+      border: 2px solid rgba(255, 123, 0, 0.58);
+      box-shadow:
+        0 18px 42px rgba(255, 123, 0, 0.22),
+        inset 0 0 36px rgba(255, 123, 0, 0.18);
+    }
+
+    /* The iconic floor-tilt transform on hover! */
+    .pop-card:hover .pop-bg,
+    .pop-card:focus-visible .pop-bg {
+      transform: perspective(480px) rotateX(40deg) scaleX(0.98);
+      filter: brightness(1.18);
+    }
+
+    .pop-engineer:hover .pop-bg,
+    .pop-engineer:focus-visible .pop-bg {
+      border-color: var(--cyan);
+      box-shadow:
+        0 26px 60px rgba(0, 210, 255, 0.52),
+        0 0 28px rgba(0, 210, 255, 0.45),
+        inset 0 0 44px rgba(0, 210, 255, 0.35);
+    }
+
+    .pop-creator:hover .pop-bg,
+    .pop-creator:focus-visible .pop-bg {
+      border-color: var(--orange);
+      box-shadow:
+        0 26px 60px rgba(255, 123, 0, 0.52),
+        0 0 28px rgba(255, 0, 127, 0.4),
+        inset 0 0 44px rgba(255, 123, 0, 0.38);
+    }
+
+    /* Glowing Floor Ring Pedestal (appears when floor tilts back) */
+    .pop-pedestal {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      width: 78%;
+      height: 44px;
+      transform: translateX(-50%) scale(0.75);
+      border-radius: 50%;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.35s var(--ease), transform 0.45s var(--spring);
+    }
+
+    .pop-engineer .pop-pedestal {
+      background: radial-gradient(ellipse at center, rgba(0, 210, 255, 0.65), transparent 72%);
+      border: 1.5px solid rgba(0, 210, 255, 0.65);
+      box-shadow: 0 0 24px rgba(0, 210, 255, 0.55);
+    }
+
+    .pop-creator .pop-pedestal {
+      background: radial-gradient(ellipse at center, rgba(255, 123, 0, 0.65), transparent 72%);
+      border: 1.5px solid rgba(255, 123, 0, 0.7);
+      box-shadow: 0 0 24px rgba(255, 123, 0, 0.55);
+    }
+
+    .pop-card:hover .pop-pedestal,
+    .pop-card:focus-visible .pop-pedestal {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.06);
+    }
+
+    /* Resting Header Tag (fades up gently when character bursts out) */
+    .pop-top-bar {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .pop-card:hover .pop-top-bar,
+    .pop-card:focus-visible .pop-top-bar {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    .pop-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 7px;
+      backdrop-filter: blur(8px);
+    }
+
+    .pop-engineer .pop-tag {
+      color: #a5f3fc;
+      background: rgba(0, 210, 255, 0.16);
+      border: 1px solid rgba(0, 210, 255, 0.45);
+    }
+
+    .pop-creator .pop-tag {
+      color: #fed7aa;
+      background: rgba(255, 123, 0, 0.18);
+      border: 1px solid rgba(255, 123, 0, 0.5);
+    }
+
+    .pop-hint-dot {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Resting Bottom Label Strip (smoothly hands off to the 3D hinged nameplate) */
+    .pop-rest-label {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 6;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(7, 10, 18, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .pop-card:hover .pop-rest-label,
+    .pop-card:focus-visible .pop-rest-label {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .pop-rest-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .pop-engineer .pop-rest-title { color: var(--cyan); }
+    .pop-creator .pop-rest-title { color: var(--orange); }
+
+    .pop-rest-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-secondary);
+    }
+
+    .pop-rest-go {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* 2. The Character Cutout — Bursts OUT Above the Top Frame! */
+    .pop-figure {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      height: 78%;
+      width: auto;
+      max-width: 92%;
+      object-fit: contain;
+      transform: translateX(-50%) translateY(0) scale(1);
+      transform-origin: bottom center;
+      z-index: 5;
+      pointer-events: none;
+      transition: transform 0.48s var(--spring), filter 0.4s var(--ease);
+    }
+
+    .pop-engineer .pop-figure {
+      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 14px rgba(0, 210, 255, 0.25));
+    }
+
+    .pop-creator .pop-figure {
+      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 14px rgba(255, 123, 0, 0.28));
+    }
+
+    .pop-engineer:hover .pop-figure,
+    .pop-engineer:focus-visible .pop-figure {
+      transform: translateX(-50%) translateY(-34px) scale(1.26);
+      filter:
+        drop-shadow(0 24px 34px rgba(0, 0, 0, 0.85))
+        drop-shadow(0 0 28px rgba(0, 210, 255, 0.75));
+    }
+
+    .pop-creator:hover .pop-figure,
+    .pop-creator:focus-visible .pop-figure {
+      transform: translateX(-50%) translateY(-34px) scale(1.26);
+      filter:
+        drop-shadow(0 24px 34px rgba(0, 0, 0, 0.85))
+        drop-shadow(0 0 28px rgba(255, 123, 0, 0.75));
+    }
+
+    /* 3. The 3D Hinged Nameplate (swings open downward from bottom edge!) */
+    .pop-figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 8;
+      padding: 13px 16px;
+      border-radius: 0 0 18px 18px;
+      background: rgba(8, 12, 22, 0.94);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transform-origin: top center;
+      transform: perspective(500px) translateY(96%) rotateX(-88deg);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.45s var(--spring), opacity 0.28s var(--ease);
+    }
+
+    .pop-engineer .pop-figcaption {
+      border: 1.5px solid rgba(0, 210, 255, 0.45);
+      border-top: 3px solid var(--cyan);
+      box-shadow: 0 18px 36px rgba(0, 210, 255, 0.35);
+    }
+
+    .pop-creator .pop-figcaption {
+      border: 1.5px solid rgba(255, 123, 0, 0.48);
+      border-top: 3px solid var(--orange);
+      box-shadow: 0 18px 36px rgba(255, 123, 0, 0.35);
+    }
+
+    .pop-card:hover .pop-figcaption,
+    .pop-card:focus-visible .pop-figcaption {
+      transform: perspective(500px) translateY(96%) rotateX(-12deg);
+      opacity: 1;
+    }
+
+    .fig-title {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+    }
+
+    .pop-engineer .fig-title {
+      color: var(--cyan);
+      text-shadow: 0 0 18px rgba(0, 210, 255, 0.75);
+    }
+
+    .pop-creator .fig-title {
+      color: var(--orange);
+      text-shadow: 0 0 18px rgba(255, 123, 0, 0.75);
+    }
+
+    .fig-sub {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-secondary);
+    }
+
+    .fig-cta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .pop-engineer .fig-cta {
+      background: rgba(0, 210, 255, 0.2);
+      border: 1px solid var(--cyan);
+      color: #ffffff;
+    }
+
+    .pop-creator .fig-cta {
+      background: rgba(255, 123, 0, 0.24);
+      border: 1px solid var(--orange);
+      color: #ffffff;
+    }
+
+    /* ── Section Rhythm & Editorial Headers ── */
+    .hub-band {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .band-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 2px;
+    }
+
+    .band-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    .band-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .band-link {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--cyan);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.18s var(--ease);
+    }
+
+    .band-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Asymmetric Bento Grid ── */
+    .bento-command {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .col-span-7 { grid-column: span 7; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-8 { grid-column: span 8; }
+    .col-span-4 { grid-column: span 4; }
+
+    /* Spotify Podcast Card + Inline Player */
+    .podcast-card {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background:
+        radial-gradient(circle at 8% 20%, rgba(29, 185, 84, 0.2), transparent 55%),
+        rgba(12, 18, 22, 0.86);
+      border-color: rgba(29, 185, 84, 0.32);
+      --spot-color: rgba(29, 185, 84, 0.2);
+    }
+
+    .podcast-card:hover {
+      border-color: rgba(29, 185, 84, 0.75);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(29, 185, 84, 0.2);
+    }
+
+    .podcast-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .podcast-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .podcast-cover {
+      width: 60px;
+      height: 60px;
+      border-radius: 13px;
+      object-fit: cover;
+      border: 1.5px solid rgba(29, 185, 84, 0.55);
+      box-shadow: 0 0 18px rgba(29, 185, 84, 0.25);
+      flex-shrink: 0;
+    }
+
+    .podcast-title {
+      font-family: var(--font-display);
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      border-radius: 2px;
+      background: #4ade80;
+      animation: eqBounce 1.1s ease-in-out infinite alternate;
+    }
+
+    .eq-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .eq-bars span:nth-child(2) { height: 13px; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+
+    @keyframes eqBounce {
+      0% { transform: scaleY(0.4); }
+      100% { transform: scaleY(1); }
+    }
+
+    .podcast-sub {
+      margin-top: 3px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .podcast-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .btn-spotify {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #1db954, #16a34a);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #031509;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: var(--font-body);
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(29, 185, 84, 0.3);
+      transition: transform 0.2s var(--spring), box-shadow 0.2s var(--ease);
+    }
+
+    .btn-spotify:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(29, 185, 84, 0.45);
+    }
+
+    .spotify-embed-wrap {
+      display: none;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid rgba(29, 185, 84, 0.4);
+      background: #0a0d14;
+    }
+
+    .spotify-embed-wrap.open {
+      display: block;
+    }
+
+    /* Web Pages Hub Card */
+    .webhub-card {
+      padding: 22px 24px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(168, 85, 247, 0.26), transparent 55%),
+        radial-gradient(circle at 92% 88%, rgba(255, 0, 127, 0.18), transparent 55%),
+        rgba(14, 16, 30, 0.88);
+      border-color: rgba(168, 85, 247, 0.34);
+      --spot-color: rgba(168, 85, 247, 0.22);
+    }
+
+    .webhub-card:hover {
+      border-color: rgba(232, 121, 249, 0.75);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(168, 85, 247, 0.24);
+    }
+
+    .webhub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .webhub-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #e879f9;
+      font-weight: 600;
+    }
+
+    .webhub-title {
+      font-family: var(--font-display);
+      font-size: 1.26rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .webhub-desc {
+      margin-top: 4px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .webhub-sites {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .webhub-sites strong {
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    /* ── Social & Engineering Channels: Asymmetric Flagship + Unified Studio Dock ── */
+    .channels-layout {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .eng-channels-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flagship-channel {
+      flex: 1;
+      padding: 20px 22px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(12, 16, 28, 0.88);
+      border-color: rgba(255, 255, 255, 0.09);
+      --spot-color: var(--chan-soft, rgba(0, 210, 255, 0.16));
+    }
+
+    .flagship-channel:hover {
+      border-color: var(--chan-accent, var(--cyan));
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 24px var(--chan-soft, rgba(0, 210, 255, 0.18));
+    }
+
+    .flagship-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .chan-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--chan-accent, #e2e8f0);
+      flex-shrink: 0;
+      transition: transform 0.24s var(--spring), background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .flagship-channel:hover .chan-emblem {
+      transform: scale(1.08);
+      background: var(--chan-soft, rgba(0, 210, 255, 0.16));
+      border-color: var(--chan-accent, var(--cyan));
+    }
+
+    .chan-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .chan-name {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .chan-desc {
+      margin-top: 2px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .chan-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: transform 0.22s var(--ease), color 0.22s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .flagship-channel:hover .chan-arrow,
+    .dock-cell:hover .chan-arrow {
+      transform: translate(3px, -3px);
+      color: var(--chan-accent, #ffffff);
+    }
+
+    /* Unified 2x2 Creative Channels Dock (single outer glass frame, hairline inner dividers) */
+    .creative-dock {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.07);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .dock-cell {
+      position: relative;
+      padding: 20px 22px;
+      background: rgba(11, 15, 26, 0.94);
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 0.22s var(--ease), opacity 0.28s var(--ease), filter 0.28s var(--ease);
+    }
+
+    .dock-cell::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 18% 20%, var(--chan-soft, rgba(255, 0, 127, 0.14)), transparent 68%);
+      opacity: 0;
+      transition: opacity 0.24s var(--ease);
+      pointer-events: none;
+    }
+
+    .dock-cell:hover::before {
+      opacity: 1;
+    }
+
+    .dock-cell > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dock-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dock-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--chan-accent, #e2e8f0);
+      transition: transform 0.24s var(--spring), border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .dock-cell:hover .dock-icon {
+      transform: scale(1.1);
+      border-color: var(--chan-accent, #ffffff);
+      background: var(--chan-soft, rgba(255, 255, 255, 0.08));
+    }
+
+    /* ── Documents & Direct Contact: Balanced Two-Panel Studio Dossier ── */
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .dossier-resume {
+      position: relative;
+      padding: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(0, 210, 255, 0.14), transparent 52%),
+        rgba(12, 16, 28, 0.92);
+      border-color: rgba(0, 210, 255, 0.26);
+      --spot-color: rgba(0, 210, 255, 0.16);
+    }
+
+    /* Clean razor-sharp animated light beam strictly along the top border */
+    .dossier-resume::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -35%;
+      width: 45%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), #a855f7, transparent);
+      animation: topBeam 4.6s ease-in-out infinite;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    @keyframes topBeam {
+      0% { left: -45%; opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { left: 105%; opacity: 0; }
+    }
+
+    .dossier-resume:hover {
+      border-color: rgba(0, 210, 255, 0.62);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .dossier-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .dossier-title {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+
+    .dossier-sub {
+      margin-top: 6px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .dossier-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .archive-inline-link {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.18s var(--ease);
+    }
+
+    .archive-inline-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .dossier-contact {
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(57, 255, 20, 0.09), transparent 52%),
+        rgba(12, 16, 28, 0.9);
+      border-color: rgba(255, 255, 255, 0.1);
+      --spot-color: rgba(0, 210, 255, 0.14);
+    }
+
+    .dossier-contact:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .contact-email-display {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      word-break: break-all;
+    }
+
+    .contact-btn-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    footer.hub-footer {
+      margin-top: 8px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-right a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer-right a:hover { color: var(--cyan); }
+
+    /* ── ⌘K Command Palette Modal ── */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(3, 5, 12, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 18px 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s var(--ease);
+    }
+
+    .cmd-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cmd-modal {
+      width: 100%;
+      max-width: 540px;
+      background: #0d1220;
+      border: 1px solid rgba(0, 210, 255, 0.42);
+      border-radius: 18px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 210, 255, 0.18);
+      overflow: hidden;
+      transform: translateY(-10px) scale(0.98);
+      transition: transform 0.22s var(--spring);
+    }
+
+    .cmd-backdrop.open .cmd-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .cmd-input-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cmd-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .cmd-input::placeholder { color: var(--text-muted); }
+
+    .cmd-list {
+      max-height: 330px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cmd-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: background 0.14s var(--ease);
+    }
+
+    .cmd-item:hover,
+    .cmd-item.selected {
+      background: rgba(0, 210, 255, 0.16);
+    }
+
+    .cmd-item-name { font-size: 0.88rem; font-weight: 700; color: #ffffff; }
+    .cmd-item-cat { font-family: var(--font-mono); font-size: 0.7rem; color: var(--cyan); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 14px);
+      z-index: 500;
+      background: #0e1628;
+      border: 1.5px solid var(--cyan);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7), 0 0 24px rgba(0, 210, 255, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.25s var(--spring);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .hero-stage, .channels-layout, .dossier-grid { grid-template-columns: 1fr; }
+      .persona-stage { padding: 28px 0 48px; }
+      .col-span-7, .col-span-5, .col-span-8, .col-span-4 { grid-column: span 12; }
+    }
+
+    @media (max-width: 720px) {
+      .ist-clock, .zerog-btn { display: none; }
+      .command-bar-inner, main.hub-shell { padding-left: 16px; padding-right: 16px; }
+      .persona-stage { grid-template-columns: 1fr; gap: 62px; padding: 26px 0 54px; }
+      .pop-card { height: 285px; }
+      .creative-dock { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .lens-control { display: none; }
+      .profile-hero { padding: 22px 18px; }
+      .profile-top { flex-direction: column; align-items: flex-start; }
+      .meta-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body data-mood="default">
+  <!-- Interactive 3D Wireframe & Antigravity Constellation Canvas -->
+  <canvas id="scene3d" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="atmo-orb atmo-orb-1" aria-hidden="true"></div>
+  <div class="atmo-orb atmo-orb-2" aria-hidden="true"></div>
+
+  <!-- Top Utility Command Bar -->
+  <header class="command-bar">
+    <div class="command-bar-inner">
+      <div class="brand-cluster">
+        <a href="#top" class="brand-mark">
+          <span class="live-dot" aria-hidden="true"></span>
+          ugesh.ragavan
+        </a>
+        <span class="ist-clock" id="istClock">Coimbatore · IST</span>
+      </div>
+
+      <div class="lens-control" role="tablist" aria-label="Filter experience lens">
+        <button type="button" role="tab" class="lens-btn active" data-lens="all" onclick="setPersonaLens('all', this)">All</button>
+        <button type="button" role="tab" class="lens-btn" data-lens="engineer" onclick="setPersonaLens('engineer', this)">Engineer</button>
+        <button type="button" role="tab" class="lens-btn" data-lens="creator" onclick="setPersonaLens('creator', this)">Creator</button>
+      </div>
+
+      <div class="bar-actions">
+        <button type="button" id="zeroGBtn" class="zerog-btn" onclick="toggleZeroG()" title="Toggle antigravity 3D drift">
+          Zero-G
+        </button>
+        <button type="button" class="cmd-trigger" onclick="openCmdPalette()">
+          <span>Quick Jump</span>
+          <span class="kbd">⌘K</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="hub-shell">
+    <!-- ── HERO: Profile Command + Iconic 3D Pop-Out Dual-Persona Cards ── -->
+    <section class="hero-stage" aria-label="Profile and Dual Persona Portals">
+      <div class="spot-card profile-hero">
+        <div>
+          <div class="profile-top">
+            <button type="button" class="avatar-btn" onclick="triggerAvatarPulse()" title="Click for Antigravity Pulse">
+              <div class="avatar-ring">
+                <img src="images/fav_icon.jpg" alt="Ugesh Ragavan" class="avatar-img" onerror="this.src='images/fav.png'" />
+              </div>
+              <span class="hire-badge"><span class="hire-dot"></span>OPEN FOR HIRE</span>
+            </button>
+            <div>
+              <h1 class="profile-name">
+                Ugesh Ragavan
+                <svg class="verified-svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
+              </h1>
+              <div class="profile-role-line">Data Engineer (4+ Yrs) · Filmmaker &amp; Creative Builder</div>
+            </div>
+          </div>
+
+          <p class="profile-bio" style="margin-top: 22px;">
+            Driven by an <strong class="eng-hl">Engineer’s Brain</strong> and a <strong class="cre-hl">Creative Heart</strong> — architecting Azure &amp; Databricks cloud data pipelines by day, and filming, painting, and shipping playful web worlds off hours.
+          </p>
+        </div>
+
+        <div>
+          <div class="meta-strip">
+            <div class="meta-cell">
+              <span class="meta-val" style="color: var(--cyan);">4+ Yrs</span>
+              <span class="meta-lbl">Data Engineering</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-val" style="color: #c4b5fd;">Azure · Spark</span>
+              <span class="meta-lbl">Cloud Stack</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-val" style="color: var(--orange);">Coimbatore</span>
+              <span class="meta-lbl">India · IST</span>
+            </div>
+          </div>
+
+          <div class="hero-dock" style="margin-top: 18px;">
+            <a href="Portfolio/Engineer.html#workflow" class="btn-primary">
+              Explore Data Pipeline →
+            </a>
+            <button type="button" class="btn-ghost" onclick="copyEmail()">
+              Copy Email
+            </button>
+            <button type="button" class="btn-ghost" onclick="copyProfileLink()">
+              Share Hub
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Iconic 3D Pop-Out Character Cards (Floor tilts back, Character leaps out, Nameplate hinges down) -->
+      <div class="persona-stage">
+        <a
+          href="Portfolio/Engineer.html"
+          class="pop-card pop-engineer"
+          data-persona="engineer"
+          onmouseenter="setMood('engineer')"
+          onmouseleave="setMood('default')"
+          onfocus="setMood('engineer')"
+          onblur="setMood('default')"
+          title="Enter Engineer Portfolio"
+        >
+          <div class="pop-bg"></div>
+          <div class="pop-pedestal" aria-hidden="true"></div>
+
+          <div class="pop-top-bar">
+            <span class="pop-tag">01 · Tech Mode</span>
+            <span class="pop-hint-dot">HOVER 3D ↗</span>
+          </div>
+
+          <img src="images/Engineer.png" alt="Engineer Persona" class="pop-figure" />
+
+          <div class="pop-rest-label">
+            <div>
+              <div class="pop-rest-title">ENGINEER</div>
+              <div class="pop-rest-sub">Azure · Databricks · PySpark</div>
+            </div>
+            <span class="pop-rest-go">↗</span>
+          </div>
+
+          <div class="pop-figcaption">
+            <div>
+              <div class="fig-title">ENGINEER</div>
+              <div class="fig-sub">Azure · Databricks · Delta Lake</div>
+            </div>
+            <span class="fig-cta">ENTER →</span>
+          </div>
+        </a>
+
+        <a
+          href="Portfolio/Creator.html"
+          class="pop-card pop-creator"
+          data-persona="creator"
+          onmouseenter="setMood('creator')"
+          onmouseleave="setMood('default')"
+          onfocus="setMood('creator')"
+          onblur="setMood('default')"
+          title="Enter Creator OS"
+        >
+          <div class="pop-bg"></div>
+          <div class="pop-pedestal" aria-hidden="true"></div>
+
+          <div class="pop-top-bar">
+            <span class="pop-tag">02 · Creative OS</span>
+            <span class="pop-hint-dot">HOVER 3D ↗</span>
+          </div>
+
+          <img src="images/Creator.png" alt="Creator Persona" class="pop-figure" />
+
+          <div class="pop-rest-label">
+            <div>
+              <div class="pop-rest-title">CREATOR</div>
+              <div class="pop-rest-sub">Filming · Art · Storytelling</div>
+            </div>
+            <span class="pop-rest-go">↗</span>
+          </div>
+
+          <div class="pop-figcaption">
+            <div>
+              <div class="fig-title">CREATOR</div>
+              <div class="fig-sub">Films · Artworks · Stories</div>
+            </div>
+            <span class="fig-cta">ENTER →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── FEATURED MEDIA & WEB SPACES BENTO ── -->
+    <section class="hub-band" aria-label="Podcast and Web Pages Hub">
+      <div class="band-head">
+        <h2 class="band-title">Featured Spaces &amp; Podcast</h2>
+        <a href="Portfolio/main.html" class="band-link">Classic Class Select ↗</a>
+      </div>
+
+      <div class="bento-command">
+        <!-- Spotify Podcast with Expandable Inline Player -->
+        <div class="spot-card podcast-card col-span-7" data-persona="creator">
+          <div class="podcast-row">
+            <div class="podcast-left">
+              <img src="images/8wba.jpg" alt="Spotify Podcast Cover" class="podcast-cover" />
+              <div>
+                <div class="podcast-title">
+                  Spotify Tamil Podcast
+                  <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                </div>
+                <div class="podcast-sub">Conversations, stories &amp; reflections — listen right here or on Spotify.</div>
+              </div>
+            </div>
+
+            <div class="podcast-actions">
+              <button type="button" id="spotifyToggleBtn" class="btn-spotify" onclick="toggleSpotifyPlayer()">
+                ▶ Play Preview
+              </button>
+              <a
+                href="https://open.spotify.com/show/7iYB5dgIRD7hOorXV3nFjW"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost"
+                style="padding: 8px 12px; font-size: 0.77rem;"
+              >
+                Open ↗
+              </a>
+            </div>
+          </div>
+
+          <div id="spotifyEmbedWrap" class="spotify-embed-wrap" aria-live="polite"></div>
+        </div>
+
+        <!-- Dedicated Web Pages Hub -->
+        <a href="web-pages.html" class="spot-card webhub-card col-span-5" data-persona="creator" title="Explore Web Pages Hub">
+          <div>
+            <div class="webhub-top">
+              <span class="webhub-kicker">3 Live Web Worlds</span>
+              <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: #f0abfc;">Explore ↗</span>
+            </div>
+            <div class="webhub-title" style="margin-top: 6px;">Web Pages Hub</div>
+            <p class="webhub-desc">
+              Handcrafted web universes &amp; interactive celebration sites built for friends, family, and side brands.
+            </p>
+          </div>
+
+          <div class="webhub-sites">
+            <strong>Tiramisu Hub</strong>
+            <span aria-hidden="true">·</span>
+            <strong>HerbaRAJ</strong>
+            <span aria-hidden="true">·</span>
+            <strong>Yasakka’s 30th</strong>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── SOCIAL & ENGINEERING CHANNELS (ASYMMETRIC FLAGSHIP + CREATIVE DOCK) ── -->
+    <section class="hub-band" aria-label="Social and Engineering Channels">
+      <div class="band-head">
+        <h2 class="band-title">Social &amp; Engineering Channels</h2>
+        <span class="band-meta">Engineering · Art · Film · Writing</span>
+      </div>
+
+      <div class="channels-layout">
+        <!-- Left: Two Stacked Flagship Engineering Profiles -->
+        <div class="eng-channels-stack">
+          <a
+            href="https://www.linkedin.com/in/ugeshr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="spot-card flagship-channel"
+            data-persona="engineer"
+            style="--chan-accent: #38bdf8; --chan-soft: rgba(56, 189, 248, 0.16);"
+          >
+            <div class="flagship-left">
+              <div class="chan-emblem">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                </svg>
+              </div>
+              <div>
+                <div class="chan-kicker">in/ugeshr</div>
+                <div class="chan-name">LinkedIn</div>
+                <div class="chan-desc">Data Engineering · Azure &amp; Databricks Network</div>
+              </div>
+            </div>
+            <span class="chan-arrow">↗</span>
+          </a>
+
+          <a
+            href="https://github.com/ugesh-ragavan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="spot-card flagship-channel"
+            data-persona="engineer"
+            style="--chan-accent: #c084fc; --chan-soft: rgba(192, 132, 252, 0.16);"
+          >
+            <div class="flagship-left">
+              <div class="chan-emblem">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                </svg>
+              </div>
+              <div>
+                <div class="chan-kicker">github.com/ugesh-ragavan</div>
+                <div class="chan-name">GitHub</div>
+                <div class="chan-desc">PySpark Pipelines · Open Source &amp; Web Builds</div>
+              </div>
+            </div>
+            <span class="chan-arrow">↗</span>
+          </a>
+        </div>
+
+        <!-- Right: Unified 2x2 Creative Studio Dock -->
+        <div class="creative-dock">
+          <a
+            href="https://www.instagram.com/ugesh.ragavan/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dock-cell"
+            data-persona="creator"
+            style="--chan-accent: #f472b6; --chan-soft: rgba(244, 114, 182, 0.14);"
+          >
+            <div class="dock-cell-top">
+              <div class="dock-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <span class="chan-arrow">↗</span>
+            </div>
+            <div>
+              <div class="chan-name">ugesh.ragavan</div>
+              <div class="chan-desc">Instagram · Tech &amp; Lifestyle</div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.instagram.com/the.0g.ug"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dock-cell"
+            data-persona="creator"
+            style="--chan-accent: #fb923c; --chan-soft: rgba(251, 146, 60, 0.14);"
+          >
+            <div class="dock-cell-top">
+              <div class="dock-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                </svg>
+              </div>
+              <span class="chan-arrow">↗</span>
+            </div>
+            <div>
+              <div class="chan-name">the.0g.ug</div>
+              <div class="chan-desc">Instagram · Visual Artworks</div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.youtube.com/@Ugesh.Ragavan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dock-cell"
+            data-persona="creator"
+            style="--chan-accent: #f87171; --chan-soft: rgba(248, 113, 113, 0.14);"
+          >
+            <div class="dock-cell-top">
+              <div class="dock-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                </svg>
+              </div>
+              <span class="chan-arrow">↗</span>
+            </div>
+            <div>
+              <div class="chan-name">YouTube</div>
+              <div class="chan-desc">Short Films · Editing &amp; Vlogs</div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.threads.com/@the.ugiverse"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dock-cell"
+            data-persona="creator"
+            style="--chan-accent: #94a3b8; --chan-soft: rgba(148, 163, 184, 0.14);"
+          >
+            <div class="dock-cell-top">
+              <div class="dock-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+                </svg>
+              </div>
+              <span class="chan-arrow">↗</span>
+            </div>
+            <div>
+              <div class="chan-name">Threads</div>
+              <div class="chan-desc">@the.ugiverse · Poems &amp; Notes</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DOCUMENTS & DIRECT CONTACT (BALANCED TWO-PANEL STUDIO DOSSIER) ── -->
+    <section class="hub-band" aria-label="Documents and Direct Contact">
+      <div class="band-head">
+        <h2 class="band-title">Documents &amp; Direct Contact</h2>
+        <span class="band-meta">Resume PDF · Archive · Email</span>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="spot-card dossier-resume" data-persona="engineer">
+          <div>
+            <div class="dossier-kicker">2026 Edition · PDF · Updated</div>
+            <div class="dossier-title">Ugesh Ragavan — Data Engineer Resume</div>
+            <p class="dossier-sub">
+              4+ Yrs · Azure Databricks · PySpark · Azure Data Factory · Delta Lake · Power BI · Banking &amp; Insurance Pipelines.
+            </p>
+          </div>
+
+          <div class="dossier-actions">
+            <a
+              href="Portfolio/resume/Ugesh_R_DataEngineer_2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Download Resume PDF ↗
+            </a>
+            <a
+              href="img/Ugesh Resume 2021_A4.png"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="archive-inline-link"
+            >
+              View 2021 Classic Archive (PNG) ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="spot-card dossier-contact" data-persona="engineer">
+          <div>
+            <div class="dossier-kicker" style="color: #86efac;">Coimbatore, India · Open to Roles</div>
+            <div class="dossier-title">Direct Contact</div>
+            <div class="contact-email-display">ugesh.be@gmail.com</div>
+          </div>
+
+          <div class="contact-btn-row">
+            <a href="mailto:ugesh.be@gmail.com" class="btn-ghost" style="border-color: rgba(0, 210, 255, 0.45); color: #ffffff;">
+              Send Email →
+            </a>
+            <button type="button" class="btn-ghost" onclick="copyEmail()">
+              Copy Address
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hub-footer">
+      <div>© 2026 Ugesh Ragavan · Coimbatore, India</div>
+      <div class="footer-right">
+        <a href="Portfolio/Engineer.html">Engineer</a>
+        <a href="Portfolio/Creator.html">Creator OS</a>
+        <a href="web-pages.html">Web Pages</a>
+        <a href="#top">Top ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ⌘K Quick Jump Command Palette -->
+  <div id="cmdBackdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick Jump Palette" onclick="closeCmdBackdrop(event)">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="cmdSearch" class="cmd-input" placeholder="Jump to Engineer, Creator, Resume, Web Pages, Copy Email..." autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmdList" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ── Toast & Clipboard ──
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyEmail() { copyText('ugesh.be@gmail.com', 'Copied: ugesh.be@gmail.com'); }
+    function copyProfileLink() { copyText(window.location.origin + '/', 'Portfolio link copied to clipboard.'); }
+
+    // ── Live Coimbatore IST Clock ──
+    function updateISTClock() {
+      const el = document.getElementById('istClock');
+      if (!el) return;
+      try {
+        const now = new Date();
+        const t = now.toLocaleTimeString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+        el.textContent = `Coimbatore · ${t} IST`;
+      } catch (e) {
+        el.textContent = 'Coimbatore · IST';
+      }
+    }
+    updateISTClock();
+    setInterval(updateISTClock, 30000);
+
+    // ── Reactive Mood & Persona Lens Filter ──
+    let currentMood = 'default';
+    function setMood(mood) {
+      currentMood = mood;
+      document.body.setAttribute('data-mood', mood);
+    }
+
+    function setPersonaLens(lens, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.lens-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      setMood(lens === 'all' ? 'default' : lens);
+      document.querySelectorAll('[data-persona]').forEach((el) => {
+        const p = el.getAttribute('data-persona');
+        el.classList.toggle('lens-dimmed', lens !== 'all' && p !== lens);
+      });
+    }
+
+    // ── Inline Expandable Spotify Podcast Player ──
+    let spotifyLoaded = false;
+    function toggleSpotifyPlayer() {
+      const wrap = document.getElementById('spotifyEmbedWrap');
+      const btn = document.getElementById('spotifyToggleBtn');
+      const open = wrap.classList.toggle('open');
+      if (open && !spotifyLoaded) {
+        spotifyLoaded = true;
+        wrap.innerHTML = `<iframe style="border-radius:12px; display:block;" src="https://open.spotify.com/embed/show/7iYB5dgIRD7hOorXV3nFjW?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Ugesh Spotify Tamil Podcast"></iframe>`;
+      }
+      btn.textContent = open ? '✕ Hide Player' : '▶ Play Preview';
+    }
+
+    // ── Cursor Spotlight on Cards ──
+    document.querySelectorAll('.spot-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    });
+
+    // ── ⌘K Quick Jump Command Palette ──
+    const CMD_ITEMS = [
+      { name: 'Engineer Portfolio & Azure Data Pipeline', cat: 'Portfolio', action: () => { window.location.href = 'Portfolio/Engineer.html'; } },
+      { name: 'Creator OS — Films, Art & Docs', cat: 'Portfolio', action: () => { window.location.href = 'Portfolio/Creator.html'; } },
+      { name: 'Classic Class Select Gateway', cat: 'Portfolio', action: () => { window.location.href = 'Portfolio/main.html'; } },
+      { name: 'Download 2026 Data Engineer Resume (PDF)', cat: 'Document', action: () => { closeCmdPalette(); const a = document.createElement('a'); a.href = 'Portfolio/resume/Ugesh_R_DataEngineer_2026.pdf'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.click(); } },
+      { name: 'Web Pages Hub (Tiramisu · HerbaRAJ · Yasakka 30th)', cat: 'Sites', action: () => { window.location.href = 'web-pages.html'; } },
+      { name: 'Toggle Inline Spotify Podcast Player', cat: 'Media', action: () => { closeCmdPalette(); toggleSpotifyPlayer(); } },
+      { name: 'Toggle Zero-G 3D Antigravity Mode', cat: 'Fun', action: () => { closeCmdPalette(); toggleZeroG(); } },
+      { name: 'Copy Direct Email (ugesh.be@gmail.com)', cat: 'Action', action: () => { closeCmdPalette(); copyEmail(); } }
+    ];
+
+    const cmdBackdrop = document.getElementById('cmdBackdrop');
+    const cmdSearch = document.getElementById('cmdSearch');
+    const cmdList = document.getElementById('cmdList');
+    let cmdFiltered = [...CMD_ITEMS];
+    let cmdIdx = 0;
+
+    function renderCmdList() {
+      if (!cmdFiltered.length) {
+        cmdList.innerHTML = `<div style="padding:16px; text-align:center; font-size:0.82rem; color:var(--text-muted);">No matching destinations.</div>`;
+        return;
+      }
+      cmdList.innerHTML = cmdFiltered.map((item, i) => `
+        <button type="button" class="cmd-item ${i === cmdIdx ? 'selected' : ''}" onclick="runCmdItem(${i})">
+          <span class="cmd-item-name">${item.name}</span>
+          <span class="cmd-item-cat">${item.cat}</span>
+        </button>
+      `).join('');
+    }
+
+    function runCmdItem(index) {
+      const item = cmdFiltered[index];
+      if (item) item.action();
+    }
+
+    function openCmdPalette() {
+      cmdBackdrop.classList.add('open');
+      cmdSearch.value = '';
+      cmdFiltered = [...CMD_ITEMS];
+      cmdIdx = 0;
+      renderCmdList();
+      setTimeout(() => cmdSearch.focus(), 30);
+    }
+
+    function closeCmdPalette() {
+      cmdBackdrop.classList.remove('open');
+    }
+
+    function closeCmdBackdrop(e) {
+      if (e.target.id === 'cmdBackdrop') closeCmdPalette();
+    }
+
+    cmdSearch.addEventListener('input', () => {
+      const q = cmdSearch.value.trim().toLowerCase();
+      cmdFiltered = CMD_ITEMS.filter((it) => (it.name + ' ' + it.cat).toLowerCase().includes(q));
+      cmdIdx = 0;
+      renderCmdList();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdBackdrop.classList.contains('open')) closeCmdPalette();
+        else openCmdPalette();
+      } else if (cmdBackdrop.classList.contains('open')) {
+        if (e.key === 'Escape') closeCmdPalette();
+        else if (e.key === 'ArrowDown') { e.preventDefault(); cmdIdx = (cmdIdx + 1) % Math.max(1, cmdFiltered.length); renderCmdList(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIdx = (cmdIdx - 1 + Math.max(1, cmdFiltered.length)) % Math.max(1, cmdFiltered.length); renderCmdList(); }
+        else if (e.key === 'Enter' && cmdFiltered[cmdIdx]) { e.preventDefault(); runCmdItem(cmdIdx); }
+      }
+    });
+
+    // ── Interactive 3D Wireframe Icosahedron & Neon Particle Field ──
+    let zeroGMode = false;
+    let burstWave = () => {};
+
+    function toggleZeroG() {
+      zeroGMode = !zeroGMode;
+      const btn = document.getElementById('zeroGBtn');
+      if (btn) btn.classList.toggle('active', zeroGMode);
+      burstWave(window.innerWidth * 0.5, window.innerHeight * 0.35);
+      showToast(zeroGMode ? 'Zero-G Antigravity ON — floating 3D drift activated.' : 'Standard gravity restored.');
+    }
+
+    function triggerAvatarPulse() {
+      burstWave(window.innerWidth * 0.25, window.innerHeight * 0.24);
+      showToast('Ugesh Ragavan · Engineer Brain × Creative Heart');
+    }
+
+    if (!reducedMotion) {
+      const canvas = document.getElementById('scene3d');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const mouse = { x: 0.5, y: 0.5, px: -9999, py: -9999 };
+      const ripples = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      window.addEventListener('pointermove', (e) => {
+        mouse.x = e.clientX / Math.max(1, w);
+        mouse.y = e.clientY / Math.max(1, h);
+        mouse.px = e.clientX;
+        mouse.py = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (!e.target.closest('a, button, input')) {
+          burstWave(e.clientX, e.clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => { mouse.px = -9999; mouse.py = -9999; });
+
+      // Golden-ratio icosahedron vertices & edges for vivid 3D spatial depth
+      const t = (1 + Math.sqrt(5)) / 2;
+      const rawVerts = [
+        [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
+        [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+        [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]
+      ];
+      const edges = [];
+      for (let i = 0; i < rawVerts.length; i++) {
+        for (let j = i + 1; j < rawVerts.length; j++) {
+          const d = Math.hypot(
+            rawVerts[i][0] - rawVerts[j][0],
+            rawVerts[i][1] - rawVerts[j][1],
+            rawVerts[i][2] - rawVerts[j][2]
+          );
+          if (d < 2.1) edges.push([i, j]);
+        }
+      }
+
+      const palette = ['0, 210, 255', '255, 0, 127', '168, 85, 247', '255, 123, 0'];
+      const particles = Array.from({ length: 48 }, (_, idx) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: (Math.random() - 0.5) * 0.38,
+        r: 1.1 + Math.random() * 1.7,
+        rgb: palette[idx % palette.length]
+      }));
+
+      burstWave = (x, y) => {
+        ripples.push({ x, y, r: 12, alpha: 0.72 });
+        particles.forEach((p) => {
+          const ang = Math.atan2(p.y - y, p.x - x);
+          p.vx += Math.cos(ang) * 1.8;
+          p.vy += Math.sin(ang) * 1.8;
+        });
+      };
+
+      let ax = 0.4, ay = 0.2;
+
+      function renderScene() {
+        ctx.clearRect(0, 0, w, h);
+
+        const accentRgb = currentMood === 'creator' ? '255, 123, 0' : '0, 210, 255';
+
+        // 1. Rotating 3D wireframe icosahedron anchored near top-right hero space
+        const speed = zeroGMode ? 0.014 : 0.004;
+        ax += speed + (mouse.y - 0.5) * 0.005;
+        ay += speed * 1.3 + (mouse.x - 0.5) * 0.005;
+
+        const cx = w * 0.78;
+        const cy = Math.min(h * 0.34, 270);
+        const radius = Math.min(w, h) * 0.135;
+
+        const cosX = Math.cos(ax), sinX = Math.sin(ax);
+        const cosY = Math.cos(ay), sinY = Math.sin(ay);
+
+        const projected = rawVerts.map(([vx, vy, vz]) => {
+          const x1 = vx * cosY - vz * sinY;
+          const z1 = vz * cosY + vx * sinY;
+          const y1 = vy * cosX - z1 * sinX;
+          const z2 = z1 * cosX + vy * sinX;
+          const s = 4.2 / (4.2 - z2 * 0.45);
+          return [cx + x1 * radius * s, cy + y1 * radius * s];
+        });
+
+        ctx.beginPath();
+        edges.forEach(([i, j]) => {
+          ctx.moveTo(projected[i][0], projected[i][1]);
+          ctx.lineTo(projected[j][0], projected[j][1]);
+        });
+        ctx.strokeStyle = `rgba(${accentRgb}, ${zeroGMode ? 0.28 : 0.15})`;
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+
+        // 2. Click / Zero-G Shockwave Ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 5.5;
+          rp.alpha *= 0.935;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${accentRgb}, ${rp.alpha})`;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          if (rp.alpha < 0.015) ripples.splice(i, 1);
+        }
+
+        // 3. Interactive Multi-Color Neon Constellation Particles
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (zeroGMode) {
+            p.vy -= 0.007;
+          } else {
+            p.vx *= 0.99;
+            p.vy *= 0.99;
+            if (Math.hypot(p.vx, p.vy) < 0.18) {
+              p.vx += (Math.random() - 0.5) * 0.07;
+              p.vy += (Math.random() - 0.5) * 0.07;
+            }
+          }
+
+          p.x = (p.x + p.vx + w) % w;
+          p.y = (p.y + p.vy + h) % h;
+
+          const dp = Math.hypot(mouse.px - p.x, mouse.py - p.y);
+          if (dp < 175) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.px, mouse.py);
+            ctx.strokeStyle = `rgba(${accentRgb}, ${(1 - dp / 175) * 0.34})`;
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.rgb}, 0.42)`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(renderScene);
+      }
+      renderScene();
+    }
+  </script>
+</body>
+
+</html>

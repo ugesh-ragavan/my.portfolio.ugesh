@@ -1,0 +1,3438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ugesh Ragavan — Data Engineer working with Azure, Databricks, PySpark, ADF, ADLS Gen2, Delta Lake, Airflow, SQL, and Power BI." />
+  <meta name="author" content="Ugesh Ragavan" />
+  <title>Ugesh Ragavan — Data Engineer · Azure &amp; Databricks</title>
+  <link rel="shortcut icon" href="../images/fav.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #06080d;
+      --surface: #0d1017;
+      --surface-2: #121621;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #2563eb;
+      --accent-soft: #38bdf8;
+      --text: #f4f6fa;
+      --text-secondary: #a1abbe;
+      --text-muted: #6c778d;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 2px;
+    }
+
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .bg-subtle-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    /* ── Clean 3-Zone Top Bar ── */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(6, 8, 13, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    nav.topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav.topbar-nav a {
+      position: relative;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      transition: color 0.16s var(--ease);
+    }
+
+    nav.topbar-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--accent-soft);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s var(--ease);
+    }
+
+    nav.topbar-nav a:hover,
+    nav.topbar-nav a.active {
+      color: var(--text);
+    }
+
+    nav.topbar-nav a.active::after,
+    nav.topbar-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .topbar-cta-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 9px 18px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(37, 99, 235, 0.28);
+      transition: background 0.18s var(--ease), transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%);
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.32);
+    }
+    .btn-primary:active { transform: scale(0.975); }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; transform: none; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color 0.18s var(--ease), background 0.18s var(--ease), transform 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.07);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active { transform: scale(0.975); }
+
+    .btn-secondary.active-toggle {
+      border-color: var(--accent-soft);
+      color: var(--accent-soft);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* Interactive Spotlight Surface Effect */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--mx, -400px) var(--my, -400px),
+        rgba(56, 189, 248, 0.11),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.25s var(--ease);
+      z-index: 1;
+    }
+
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    .spotlight-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Scroll Reveal Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: #080b12;
+      padding: 12px 20px 18px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    /* ── Main Layout ── */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    section {
+      padding: 76px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    section#hero {
+      padding-top: 24px;
+      padding-bottom: 64px;
+      border-top: none;
+    }
+
+    .context-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .context-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .context-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.16s var(--ease);
+    }
+
+    .context-links a:hover { color: var(--accent-soft); }
+    .sep { color: rgba(255, 255, 255, 0.2); user-select: none; }
+
+    /* ── Hero ── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .hero-kicker {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--accent-soft);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 4.1vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-wrap: balance;
+      max-width: 17ch;
+    }
+
+    .hero-title .kinetic-accent {
+      background: linear-gradient(120deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 6s ease-in-out infinite;
+    }
+
+    @keyframes shimmerText {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-lead {
+      margin-top: 18px;
+      max-width: 54ch;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-footnote {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-footnote strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .hero-portrait-frame {
+      position: relative;
+      min-height: 360px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: var(--surface);
+      transform-style: preserve-3d;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-portrait-frame:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 26px 65px rgba(2, 132, 199, 0.22);
+    }
+
+    .hero-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .hero-portrait-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-portrait-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 44px 20px 16px;
+      background: linear-gradient(to top, rgba(6, 8, 13, 0.94) 0%, rgba(6, 8, 13, 0.48) 55%, transparent 100%);
+    }
+
+    .hero-portrait-caption {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .hero-portrait-sub {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-soft);
+    }
+
+    /* 4-Column Proof Strip */
+    .metrics-strip {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--border);
+      gap: 1px;
+    }
+
+    .metric-cell {
+      background: var(--surface);
+      padding: 22px 24px;
+      transition: background 0.2s var(--ease);
+    }
+
+    .metric-cell:hover {
+      background: var(--surface-2);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .metric-title {
+      margin-top: 5px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .metric-detail {
+      margin-top: 2px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Section Headers ── */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      margin-top: 8px;
+      max-width: 56ch;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    /* Segmented Tabs */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .segmented button:hover { color: var(--text); }
+    .segmented button.active {
+      background: var(--surface-2);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    /* ── 01. INTERACTIVE MEDALLION PIPELINE SIMULATOR ── */
+    .conduit-shell {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      padding: 26px;
+    }
+
+    .conduit-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .conduit-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tele-lbl {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .tele-val {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .tele-val.accent { color: var(--accent-soft); }
+    .tele-val.warn { color: var(--warn); }
+    .tele-val.ok { color: var(--success); }
+
+    /* Interactive Stage Graph */
+    .conduit-stage {
+      position: relative;
+      padding: 14px 0;
+    }
+
+    .conduit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .pipe-dash {
+      stroke-dasharray: 6 10;
+      animation: pipeMove 1.4s linear infinite;
+    }
+
+    @keyframes pipeMove {
+      from { stroke-dashoffset: 32; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .conduit-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.95fr 0.85fr 2.95fr 1.05fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .conduit-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .col-heading {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Dedicated Medallion Architecture Container */
+    .medallion-container {
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(10, 14, 24, 0.88) 100%);
+      padding: 13px 14px 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .medallion-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 11px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.18);
+    }
+
+    .medallion-title {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .medallion-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .medallion-tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .tier-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .tier-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .tier-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tier-dot.bronze { background: #d97706; }
+    .tier-dot.silver { background: #cbd5e1; }
+    .tier-dot.gold { background: #fbbf24; }
+
+    .node-btn.tier-bronze { border-top: 2px solid rgba(217, 119, 6, 0.65); }
+    .node-btn.tier-silver { border-top: 2px solid rgba(203, 213, 225, 0.65); }
+    .node-btn.tier-gold { border-top: 2px solid rgba(251, 191, 36, 0.72); }
+    .node-btn.tier-bi { border-top: 2px solid rgba(56, 189, 248, 0.65); }
+    .node-btn.tier-ds { border-top: 2px solid rgba(167, 139, 250, 0.72); }
+
+    .domain-summary-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .domain-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+      animation: livePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .stage-scrubber {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .scrub-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(148, 163, 184, 0.28);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), background 0.18s var(--ease), box-shadow 0.18s var(--ease);
+    }
+
+    .scrub-dot:hover {
+      background: rgba(56, 189, 248, 0.7);
+      transform: scale(1.25);
+    }
+
+    .scrub-dot.active {
+      background: var(--accent-soft);
+      transform: scale(1.35);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+    }
+
+    .scrub-dot.done {
+      background: var(--success);
+    }
+
+    .node-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.18s var(--ease), background 0.18s var(--ease), transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+    }
+
+    .node-btn:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    .node-btn.active {
+      border-color: var(--accent-soft);
+      background: rgba(37, 99, 235, 0.16);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 12px 28px rgba(37, 99, 235, 0.22);
+    }
+
+    .node-btn.running {
+      border-color: var(--accent-soft);
+      background: rgba(56, 189, 248, 0.24);
+      transform: scale(1.035);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.35);
+    }
+
+    .node-btn.done {
+      border-color: rgba(52, 211, 153, 0.48);
+    }
+
+    .node-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .node-state {
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--accent-soft);
+    }
+
+    .node-btn.done .node-state {
+      color: var(--success);
+    }
+
+    .node-name {
+      margin-top: 7px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .node-engine {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .node-count {
+      margin-top: 9px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .conduit-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 26px 0;
+    }
+
+    /* Live Inspector: Details + Switchable (Live Data Preview | Production Code) */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.45fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .inspector-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-soft);
+    }
+
+    .inspector-title {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .inspector-desc {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .specs-list {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 18px;
+    }
+
+    .spec-dt { font-size: 0.72rem; color: var(--text-muted); }
+    .spec-dd {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .inspector-workbench {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #080a0f;
+    }
+
+    .workbench-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wb-tabs {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .wb-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .wb-tab.active {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-soft);
+    }
+
+    .wb-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .copy-code-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: var(--font-body);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .copy-code-btn:hover { color: #ffffff; border-color: var(--accent-soft); }
+
+    pre.code-body {
+      padding: 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: #dbe4f3;
+      max-height: 270px;
+    }
+
+    .data-preview-wrap {
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    .preview-note {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    table.preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.preview-table th {
+      text-align: left;
+      padding: 8px 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    table.preview-table td {
+      padding: 8px 10px;
+      color: #e2e8f0;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.preview-table tr.row-dirty td {
+      color: var(--warn);
+      background: rgba(251, 191, 36, 0.05);
+    }
+
+    table.preview-table tr.row-clean td {
+      color: #e2e8f0;
+    }
+
+    .kpi-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 6px 2px;
+    }
+
+    .kpi-bar-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 90px;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .kpi-track {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .kpi-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      border-radius: 999px;
+      transition: width 0.4s var(--ease);
+    }
+
+    /* ── 02. Technical Stack & 3D Skills Sphere ── */
+    .stack-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .sphere-frame {
+      position: relative;
+      height: 390px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.1) 0%, var(--surface) 70%);
+      overflow: hidden;
+      transition: border-color 0.22s var(--ease);
+    }
+
+    .sphere-frame:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    #skillsCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #skillsCanvas:active { cursor: grabbing; }
+
+    .sphere-toolbar {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .sphere-status {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-soft);
+      background: rgba(6, 8, 13, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 4px 9px;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+    }
+
+    .sphere-boost-btn {
+      pointer-events: auto;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(18, 22, 33, 0.86);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: border-color 0.16s var(--ease), color 0.16s var(--ease), transform 0.16s var(--ease);
+    }
+
+    .sphere-boost-btn:hover {
+      border-color: var(--accent-soft);
+      color: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .sphere-hint {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+      pointer-events: none;
+      background: rgba(6, 8, 13, 0.65);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    .domains-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .domain-panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      padding: 20px 22px;
+      transition: border-color 0.18s var(--ease), opacity 0.18s var(--ease);
+    }
+
+    .domain-panel.highlighted {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .domain-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .domain-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .domain-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .skill-matrix {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px 22px;
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .skill-name { color: var(--text); font-weight: 500; }
+    .skill-level {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ── 03. Experience & Education ── */
+    .timeline-list { border-top: 1px solid var(--border); }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 0.88fr 1.62fr;
+      gap: 36px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tl-period {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-org {
+      margin-top: 5px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .tl-role {
+      margin-top: 2px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .tl-meta {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .tl-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 26px;
+    }
+
+    .tl-hl {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tl-hl-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .tl-hl-desc {
+      margin-top: 4px;
+      font-size: 0.83rem;
+      line-height: 1.56;
+      color: var(--text-secondary);
+    }
+
+    /* ── 04. Projects ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      padding: 24px;
+      transition: border-color 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .proj-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .proj-title {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .proj-desc {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .proj-foot {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .proj-stack {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .proj-link {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .proj-link:hover { color: #7dd3fc; }
+
+    /* ── 05. Console ── */
+    .console-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #080a0f;
+    }
+
+    .console-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .console-host {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .console-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .cmd-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .cmd-btn:hover { border-color: var(--accent-soft); color: #ffffff; }
+
+    .console-log {
+      padding: 18px;
+      max-height: 250px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .term-prompt { color: var(--accent-soft); }
+
+    .console-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-top: 1px solid var(--border);
+      background: #0b0e16;
+    }
+
+    .console-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .console-input::placeholder { color: var(--text-muted); }
+
+    /* ── 06. Contact ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.28fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-direct {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .contact-email-lbl { font-size: 0.73rem; color: var(--text-muted); }
+    .contact-email-val {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
+
+    .contact-links {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.16s var(--ease);
+    }
+
+    .contact-link-row:hover { border-color: var(--accent-soft); }
+    .contact-link-row span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    form.contact-form {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field-full { grid-column: 1 / -1; }
+    .field label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: #080a0f;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 0.87rem;
+      color: var(--text);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent-soft);
+    }
+
+    .form-status {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    #formFeedback { font-size: 0.83rem; font-weight: 500; }
+
+    /* Footer */
+    footer.site-footer {
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 26px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; }
+    .footer-links a:hover { color: #ffffff; }
+
+    /* Recruiter Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(2, 4, 9, 0.76);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease);
+    }
+
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: #0b0e15;
+      border-left: 1px solid var(--border-strong);
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transform: translateX(28px);
+      transition: transform 0.22s var(--ease);
+    }
+
+    .drawer-backdrop.open .drawer-panel { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .drawer-profile { display: flex; align-items: center; gap: 14px; }
+    .drawer-profile img {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+    }
+
+    .drawer-facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fact-lbl { font-size: 0.72rem; color: var(--text-muted); }
+    .fact-val {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .drawer-stack-text {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .drawer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    #toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 400;
+      background: #121826;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1120px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-portrait-frame { min-height: 300px; max-height: 380px; }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .conduit-grid { grid-template-columns: 1fr; gap: 16px; }
+      .col-stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .conduit-svg { display: none; }
+      .conduit-telemetry { grid-template-columns: repeat(2, 1fr); }
+      .inspector-grid { grid-template-columns: 1fr; }
+      .stack-layout { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 16px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      nav.topbar-nav { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar-inner, main { padding-left: 18px; padding-right: 18px; }
+      section { padding: 56px 0; }
+      .conduit-shell { padding: 18px; }
+      .medallion-tiers { grid-template-columns: 1fr; }
+      .skill-matrix { grid-template-columns: 1fr; }
+      .tl-highlights { grid-template-columns: 1fr; }
+      form.contact-form { grid-template-columns: 1fr; padding: 20px; }
+    }
+
+    @media (max-width: 600px) {
+      .col-stack { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .metrics-strip, .conduit-telemetry { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pipe-dash { animation: none; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="bg-subtle-grid" aria-hidden="true"></div>
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Clean 3-Zone Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#hero" class="brand-wordmark">Ugesh Ragavan</a>
+
+      <nav class="topbar-nav" aria-label="Primary Navigation">
+        <a href="#workflow" class="active">Pipeline</a>
+        <a href="#skills">Stack</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="topbar-cta-wrap">
+        <button type="button" class="btn-primary" onclick="toggleRecruiterDrawer()">Fast Track</button>
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          class="mobile-menu-btn"
+          aria-label="Open menu"
+          aria-expanded="false"
+          onclick="toggleMobileMenu()"
+        >☰</button>
+      </div>
+    </div>
+
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#workflow" onclick="closeMobileMenu()">Pipeline</a>
+      <a href="#skills" onclick="closeMobileMenu()">Stack</a>
+      <a href="#experience" onclick="closeMobileMenu()">Experience</a>
+      <a href="#projects" onclick="closeMobileMenu()">Projects</a>
+      <a href="#terminal" onclick="closeMobileMenu()">Console</a>
+      <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+      <a href="Creator.html">Creator OS →</a>
+      <a href="/home.html">← Bio Links</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ── HERO ── -->
+    <section id="hero">
+      <div class="context-strip">
+        <div class="context-links">
+          <a href="/home.html">← Bio Links</a>
+          <span class="sep">/</span>
+          <a href="main.html">Class Select</a>
+          <span class="sep">/</span>
+          <span style="color: var(--text);">Engineer</span>
+        </div>
+        <div class="context-links">
+          <a href="Creator.html">Switch to Creator OS ↗</a>
+          <span class="sep">·</span>
+          <a href="resume/Ugesh_R_DataEngineer_2026.pdf" target="_blank" rel="noopener noreferrer">2026 Resume (PDF)</a>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div>
+            <p class="hero-kicker">Data Engineer · Cognizant · Coimbatore, India</p>
+            <h1 class="hero-title">Building clean cloud data pipelines that <span class="kinetic-accent">scale.</span></h1>
+            <p class="hero-lead">
+              I’m a Data Engineer with 4+ years of experience building modern cloud data platforms across Microsoft Azure, Databricks, PySpark, ADF, Delta Lake, SQL, and Power BI.
+            </p>
+            <div class="hero-actions">
+              <a href="#workflow" class="btn-primary">Launch Live Pipeline ↓</a>
+              <a href="resume/Ugesh_R_DataEngineer_2026.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Download 2026 Resume
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-footnote">
+            <span>Open to <strong>Data Engineering</strong> roles &amp; Azure Databricks consulting.</span>
+            <a href="#terminal" style="color: var(--accent-soft); text-decoration: none; font-family: var(--font-mono); font-size: 0.78rem;">
+              Open CLI →
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-portrait-frame" id="heroPortrait">
+          <img
+            src="../images/Ugesh/ugesh_working.jpg"
+            alt="Ugesh Ragavan at his workstation"
+            decoding="async"
+          />
+          <div class="hero-portrait-scrim">
+            <div class="hero-portrait-caption">Ugesh Ragavan — Data Engineer</div>
+            <div class="hero-portrait-sub">Azure · Databricks · PySpark · Delta Lake · ADF</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-cell spotlight-card">
+          <div class="metric-val" data-count-target="4" data-count-suffix="+ Yrs">4+ Yrs</div>
+          <div class="metric-title">Data Engineering</div>
+          <div class="metric-detail">Cognizant · Banking &amp; Insurance</div>
+        </div>
+        <div class="metric-cell spotlight-card">
+          <div class="metric-val" data-count-target="35" data-count-suffix="+ ETL">35+ ETL</div>
+          <div class="metric-title">Legacy Migrations</div>
+          <div class="metric-detail">Informatica &amp; SSIS → PySpark</div>
+        </div>
+        <div class="metric-cell spotlight-card">
+          <div class="metric-val" data-count-target="9.02" data-count-decimals="2">9.02</div>
+          <div class="metric-title">B.E. CSE CGPA</div>
+          <div class="metric-detail">Anna University · Distinction</div>
+        </div>
+        <div class="metric-cell spotlight-card">
+          <div class="metric-val">DP-203</div>
+          <div class="metric-title">Azure DE Track</div>
+          <div class="metric-detail">Lakehouse &amp; Delta ACID</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 01. INTERACTIVE AZURE DATA PIPELINE (BANKING & INSURANCE) ── -->
+    <section id="workflow" class="reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">01. Banking &amp; Insurance Lakehouse</p>
+          <h2 class="section-title">Interactive Azure Data Pipeline</h2>
+          <p class="section-desc">
+            Explore an end-to-end banking and insurance policy &amp; claims flow through Bronze, Silver, and Gold inside the Medallion Architecture container — serving BI — Data Visualization and the Data Science Team.
+          </p>
+        </div>
+      </div>
+
+      <div class="conduit-shell spotlight-card">
+        <!-- Interactive Simulator Toolbar -->
+        <div class="conduit-controls">
+          <div class="domain-summary-bar">
+            <span class="domain-tag">
+              <span class="live-pulse-dot" aria-hidden="true"></span>
+              Banking &amp; Insurance · Policy &amp; Claims Stream
+            </span>
+            <div class="stage-scrubber" id="stageScrubber" aria-label="Jump to pipeline stage">
+              <button type="button" class="scrub-dot" data-scrub="source_db" title="01 Core Banking & Policy DB" onclick="selectStage('source_db')"></button>
+              <button type="button" class="scrub-dot" data-scrub="source_api" title="02 Claims & KYC API" onclick="selectStage('source_api')"></button>
+              <button type="button" class="scrub-dot" data-scrub="adf" title="03 ADF & Airflow" onclick="selectStage('adf')"></button>
+              <button type="button" class="scrub-dot" data-scrub="bronze" title="04 Bronze — ADLS Gen2 Raw" onclick="selectStage('bronze')"></button>
+              <button type="button" class="scrub-dot active" data-scrub="silver" title="05 Silver — Databricks PySpark" onclick="selectStage('silver')"></button>
+              <button type="button" class="scrub-dot" data-scrub="gold" title="06 Gold — Curated Star Marts" onclick="selectStage('gold')"></button>
+              <button type="button" class="scrub-dot" data-scrub="powerbi" title="07 BI — Data Visualization" onclick="selectStage('powerbi')"></button>
+              <button type="button" class="scrub-dot" data-scrub="datascience" title="08 Data Science Team" onclick="selectStage('datascience')"></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <button type="button" class="btn-secondary" onclick="stepNextNode()">Step Next →</button>
+            <button type="button" id="runPipelineBtn" class="btn-primary" onclick="runFullPipeline()">
+              Run Pipeline
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Execution Metrics -->
+        <div class="conduit-telemetry">
+          <div>
+            <div class="tele-lbl">Policies &amp; Claims Ingested</div>
+            <div class="tele-val" id="teleIn">21,160 rows</div>
+          </div>
+          <div>
+            <div class="tele-lbl">PII Masked &amp; Deduped</div>
+            <div class="tele-val warn" id="teleDropped">480 flagged</div>
+          </div>
+          <div>
+            <div class="tele-lbl">Gold Curated Marts</div>
+            <div class="tele-val ok" id="teleOut">4 LoB marts</div>
+          </div>
+          <div>
+            <div class="tele-lbl">Pipeline Status</div>
+            <div class="tele-val accent" id="teleStatus">Inspecting Silver</div>
+          </div>
+        </div>
+
+        <!-- Interactive 4-Zone Architecture Graph: Sources → Orchestration → Medallion Container (Bronze/Silver/Gold) → BI & Data Science -->
+        <div class="conduit-stage">
+          <svg class="conduit-svg" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+            <path id="pathTop" d="M 92 78 C 165 78, 175 136, 240 136 L 760 136 C 822 136, 830 78, 905 78" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+            <path id="pathBot" d="M 92 188 C 165 188, 175 136, 240 136 L 760 136 C 822 136, 830 188, 905 188" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+            <path d="M 92 78 C 165 78, 175 136, 240 136 L 760 136 C 822 136, 830 78, 905 78" fill="none" stroke="#38bdf8" stroke-width="2" class="pipe-dash" opacity="0.72" />
+            <path d="M 92 188 C 165 188, 175 136, 240 136 L 760 136 C 822 136, 830 188, 905 188" fill="none" stroke="#a78bfa" stroke-width="1.7" class="pipe-dash" opacity="0.62" />
+            <!-- Travelling pulse orbs -->
+            <circle id="packetTop" r="5" fill="#38bdf8" opacity="0" />
+            <circle id="packetBot" r="4.5" fill="#a78bfa" opacity="0" />
+          </svg>
+
+          <div class="conduit-grid">
+            <!-- Zone 1: Sources -->
+            <div class="conduit-col">
+              <div class="col-heading">Sources</div>
+              <div class="col-stack">
+                <button type="button" class="node-btn" data-node="source_db" onclick="selectStage('source_db')">
+                  <div class="node-step"><span>01</span><span class="node-state"></span></div>
+                  <div class="node-name">Core Banking &amp; Policy DB</div>
+                  <div class="node-engine">Azure SQL · Policies</div>
+                  <div class="node-count"><span id="cnt-source_db">14,820 rows</span><span>TLS</span></div>
+                </button>
+                <button type="button" class="node-btn" data-node="source_api" onclick="selectStage('source_api')">
+                  <div class="node-step"><span>02</span><span class="node-state"></span></div>
+                  <div class="node-name">Claims &amp; KYC Event API</div>
+                  <div class="node-engine">REST / JSON Claims</div>
+                  <div class="node-count"><span id="cnt-source_api">6,340 claims</span><span>REST</span></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Zone 2: Orchestration -->
+            <div class="conduit-col">
+              <div class="col-heading">Orchestration</div>
+              <button type="button" class="node-btn" data-node="adf" onclick="selectStage('adf')">
+                <div class="node-step"><span>03</span><span class="node-state"></span></div>
+                <div class="node-name">ADF &amp; Airflow</div>
+                <div class="node-engine">Batch &amp; Audit Triggers</div>
+                <div class="node-count"><span id="cnt-adf">21,160 rows</span><span>3x Retry</span></div>
+              </button>
+            </div>
+
+            <!-- Zone 3: Medallion Architecture Container (Bronze · Silver · Gold) -->
+            <div class="medallion-container spotlight-card" aria-label="Medallion Architecture">
+              <div class="medallion-head">
+                <span class="medallion-title">Medallion Architecture</span>
+                <span class="medallion-sub">ADLS Gen2 · Databricks · Delta Lake</span>
+              </div>
+
+              <div class="medallion-tiers">
+                <div class="tier-slot">
+                  <div class="tier-label"><span class="tier-dot bronze"></span>Bronze</div>
+                  <button type="button" class="node-btn tier-bronze" data-node="bronze" onclick="selectStage('bronze')">
+                    <div class="node-step"><span>04</span><span class="node-state"></span></div>
+                    <div class="node-name">ADLS Gen2 Raw</div>
+                    <div class="node-engine">Parquet / Delta</div>
+                    <div class="node-count"><span id="cnt-bronze">21,160 raw</span><span>Audit</span></div>
+                  </button>
+                </div>
+
+                <div class="tier-slot">
+                  <div class="tier-label"><span class="tier-dot silver"></span>Silver</div>
+                  <button type="button" class="node-btn tier-silver active" data-node="silver" onclick="selectStage('silver')">
+                    <div class="node-step"><span>05</span><span class="node-state">Active</span></div>
+                    <div class="node-name">Databricks PySpark</div>
+                    <div class="node-engine">PII Mask &amp; ACID Merge</div>
+                    <div class="node-count"><span id="cnt-silver">20,680 clean</span><span>Delta</span></div>
+                  </button>
+                </div>
+
+                <div class="tier-slot">
+                  <div class="tier-label"><span class="tier-dot gold"></span>Gold</div>
+                  <button type="button" class="node-btn tier-gold" data-node="gold" onclick="selectStage('gold')">
+                    <div class="node-step"><span>06</span><span class="node-state"></span></div>
+                    <div class="node-name">Curated Star Marts</div>
+                    <div class="node-engine">Loss Ratio &amp; Claims</div>
+                    <div class="node-count"><span id="cnt-gold">4 LoB marts</span><span>SQL</span></div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zone 4: Downstream Consumers (BI & Data Science) -->
+            <div class="conduit-col">
+              <div class="col-heading">Serving &amp; Teams</div>
+              <div class="col-stack">
+                <button type="button" class="node-btn tier-bi" data-node="powerbi" onclick="selectStage('powerbi')">
+                  <div class="node-step"><span>07</span><span class="node-state"></span></div>
+                  <div class="node-name">BI — Data Visualization</div>
+                  <div class="node-engine">Power BI · Direct Lake</div>
+                  <div class="node-count"><span id="cnt-powerbi">Loss KPIs</span><span>BI</span></div>
+                </button>
+                <button type="button" class="node-btn tier-ds" data-node="datascience" onclick="selectStage('datascience')">
+                  <div class="node-step"><span>08</span><span class="node-state"></span></div>
+                  <div class="node-name">Data Science Team</div>
+                  <div class="node-engine">Fraud &amp; Risk ML</div>
+                  <div class="node-count"><span id="cnt-datascience">Risk Scores</span><span>DS</span></div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="conduit-divider"></div>
+
+        <!-- Stage Inspector: Description + Live Data Preview / Production Code -->
+        <div class="inspector-grid">
+          <div>
+            <div class="inspector-meta" id="inspectMeta">Silver · Azure Databricks</div>
+            <h3 class="inspector-title" id="inspectTitle">05. Databricks PySpark Refinery</h3>
+            <p class="inspector-desc" id="inspectDesc"></p>
+            <dl class="specs-list" id="inspectSpecs"></dl>
+          </div>
+
+          <div class="inspector-workbench">
+            <div class="workbench-bar">
+              <div class="wb-tabs" role="tablist" aria-label="Inspector view">
+                <button type="button" role="tab" id="tabData" class="wb-tab active" onclick="setWorkbenchTab('data')">Live Data Preview</button>
+                <button type="button" role="tab" id="tabCode" class="wb-tab" onclick="setWorkbenchTab('code')">Source Code</button>
+              </div>
+              <div class="wb-right">
+                <span id="inspectFile">silver_upsert.py</span>
+                <button type="button" id="copyCodeBtn" class="copy-code-btn" onclick="copyInspectCode()">Copy Code</button>
+              </div>
+            </div>
+
+            <div id="paneData" class="data-preview-wrap"></div>
+            <pre id="paneCode" class="code-body" style="display: none;"><code id="inspectCode"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 02. CORE STACK & 3D ORBIT ── -->
+    <section id="skills" class="reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">02. Core Stack</p>
+          <h2 class="section-title">Tools I Build With Daily</h2>
+          <p class="section-desc">
+            Focused on the modern Azure and Databricks ecosystem — drag, click, or boost the interactive 3D sphere.
+          </p>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Filter stack by domain">
+          <button type="button" role="tab" class="active" onclick="setSkillDomain('all', this)">All</button>
+          <button type="button" role="tab" onclick="setSkillDomain('azure', this)">Azure &amp; Ops</button>
+          <button type="button" role="tab" onclick="setSkillDomain('spark', this)">Spark &amp; Data</button>
+          <button type="button" role="tab" onclick="setSkillDomain('bi', this)">BI &amp; AI</button>
+        </div>
+      </div>
+
+      <div class="stack-layout">
+        <div class="sphere-frame" id="sphereContainer">
+          <div class="sphere-toolbar">
+            <span class="sphere-status" id="sphereStatus">17 Nodes · Interactive 3D</span>
+            <button type="button" class="sphere-boost-btn" onclick="boostSphereSpin()">Antigravity Boost ✦</button>
+          </div>
+          <canvas id="skillsCanvas" aria-label="Interactive 3D skills sphere"></canvas>
+          <div class="sphere-hint" id="sphereHint">Drag to orbit · Click any skill to inspect</div>
+        </div>
+
+        <div class="domains-stack">
+          <div class="domain-panel spotlight-card" data-domain="azure">
+            <div class="domain-head">
+              <h3 class="domain-title">Microsoft Azure &amp; Deployment</h3>
+              <span class="domain-count">6 tools</span>
+            </div>
+            <div class="skill-matrix">
+              <div class="skill-row"><span class="skill-name">Azure Databricks</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">Azure Data Factory (ADF)</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">ADLS Gen2</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">Azure SQL Database</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">Deployment &amp; Releases</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">Azure Key Vault &amp; Jobs</span><span class="skill-level">Proficient</span></div>
+            </div>
+          </div>
+
+          <div class="domain-panel spotlight-card" data-domain="spark">
+            <div class="domain-head">
+              <h3 class="domain-title">Data Processing &amp; Orchestration</h3>
+              <span class="domain-count">6 tools</span>
+            </div>
+            <div class="skill-matrix">
+              <div class="skill-row"><span class="skill-name">PySpark</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">Python 3.x</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">Spark SQL &amp; T-SQL</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">Delta Lake</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">Apache Spark</span><span class="skill-level">Proficient</span></div>
+              <div class="skill-row"><span class="skill-name">Apache Airflow</span><span class="skill-level">Proficient</span></div>
+            </div>
+          </div>
+
+          <div class="domain-panel spotlight-card" data-domain="bi">
+            <div class="domain-head">
+              <h3 class="domain-title">Analytics, Antigravity &amp; Delivery</h3>
+              <span class="domain-count">6 tools</span>
+            </div>
+            <div class="skill-matrix">
+              <div class="skill-row"><span class="skill-name">Power BI &amp; DAX</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">Antigravity</span><span class="skill-level">Active</span></div>
+              <div class="skill-row"><span class="skill-name">GenAI &amp; LLM Workflows</span><span class="skill-level">Active</span></div>
+              <div class="skill-row"><span class="skill-name">Prompt Engineering</span><span class="skill-level">Active</span></div>
+              <div class="skill-row"><span class="skill-name">Git &amp; CI/CD</span><span class="skill-level">Core</span></div>
+              <div class="skill-row"><span class="skill-name">JIRA &amp; Agile Delivery</span><span class="skill-level">Proficient</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 03. EXPERIENCE & EDUCATION ── -->
+    <section id="experience" class="reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">03. Track Record</p>
+          <h2 class="section-title">Experience &amp; Education</h2>
+        </div>
+      </div>
+
+      <div class="timeline-list">
+        <article class="timeline-item">
+          <div>
+            <div class="tl-period">JUL 2022 — PRESENT</div>
+            <h3 class="tl-org">Cognizant</h3>
+            <div class="tl-role">Data Engineer – Associate</div>
+            <div class="tl-meta">Tamil Nadu, India · Full-Time · 4+ Years</div>
+          </div>
+          <div class="tl-highlights">
+            <div class="tl-hl">
+              <div class="tl-hl-title">35+ ETL Migrations</div>
+              <div class="tl-hl-desc">Migrated legacy Informatica and SSIS jobs to modular Azure Databricks PySpark pipelines.</div>
+            </div>
+            <div class="tl-hl">
+              <div class="tl-hl-title">ADF Orchestration</div>
+              <div class="tl-hl-desc">Built automated, parameterized cloud pipelines with retry policies and alerting.</div>
+            </div>
+            <div class="tl-hl">
+              <div class="tl-hl-title">Delta Lake Medallion</div>
+              <div class="tl-hl-desc">Structured Bronze, Silver, and Gold layers in ADLS Gen2 with ACID MERGE upserts.</div>
+            </div>
+            <div class="tl-hl">
+              <div class="tl-hl-title">Analytics Delivery</div>
+              <div class="tl-hl-desc">Delivered star-schema marts and Power BI models for business reporting teams.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div>
+            <div class="tl-period">2021 — 2022</div>
+            <h3 class="tl-org">The Reciprocal Solutions</h3>
+            <div class="tl-role">Junior Developer &amp; Systems Designer</div>
+            <div class="tl-meta">Tamil Nadu, India · Internship</div>
+          </div>
+          <div class="tl-highlights">
+            <div class="tl-hl">
+              <div class="tl-hl-title">Web Modules</div>
+              <div class="tl-hl-desc">Built responsive web modules and internal UI tools.</div>
+            </div>
+            <div class="tl-hl">
+              <div class="tl-hl-title">UX Prototyping</div>
+              <div class="tl-hl-desc">Designed site maps, wireframes, and interactive prototypes.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div>
+            <div class="tl-period">2018 — 2022</div>
+            <h3 class="tl-org">Anna University</h3>
+            <div class="tl-role">B.E. Computer Science &amp; Engineering</div>
+            <div class="tl-meta">SNS College of Technology · 9.02 CGPA</div>
+          </div>
+          <div class="tl-highlights">
+            <div class="tl-hl">
+              <div class="tl-hl-title">First Class with Distinction</div>
+              <div class="tl-hl-desc">9.02 / 10 CGPA with coursework in Databases, Algorithms, and OOP.</div>
+            </div>
+            <div class="tl-hl">
+              <div class="tl-hl-title">Certifications</div>
+              <div class="tl-hl-desc">Microsoft DP-203 (In Progress) · PySpark Fundamentals · Databricks DE.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── 04. SELECTED WORKS ── -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">04. Selected Works</p>
+          <h2 class="section-title">Featured Repositories</h2>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card spotlight-card">
+          <div>
+            <div class="proj-meta">Lakehouse Architecture</div>
+            <h3 class="proj-title">Azure Medallion Lakehouse Pipeline</h3>
+            <p class="proj-desc">
+              Batch pipeline on Azure Databricks using PySpark to process raw files into Bronze, Silver, and Gold Delta Lake tables.
+            </p>
+          </div>
+          <div class="proj-foot">
+            <span class="proj-stack">Databricks · PySpark · Delta Lake</span>
+            <a href="https://github.com/ugesh-ragavan/azure-medallion-lakehouse-pipeline" target="_blank" rel="noopener noreferrer" class="proj-link">View Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card spotlight-card">
+          <div>
+            <div class="proj-meta">Cloud ETL</div>
+            <h3 class="proj-title">End-to-End Azure DE Project</h3>
+            <p class="proj-desc">
+              Complete ingest-transform-serve pipeline moving operational data via ADF into ADLS Gen2, Azure SQL, and reporting layers.
+            </p>
+          </div>
+          <div class="proj-foot">
+            <span class="proj-stack">ADF · ADLS Gen2 · Azure SQL</span>
+            <a href="https://github.com/ugesh-ragavan/End-to-End-Azure-DE-Project" target="_blank" rel="noopener noreferrer" class="proj-link">View Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card spotlight-card">
+          <div>
+            <div class="proj-meta">Desktop Tool</div>
+            <h3 class="proj-title">Desktop RIP Calendar</h3>
+            <p class="proj-desc">
+              Minimal tear-off desktop calendar built for simple daily task planning and distraction-free focus.
+            </p>
+          </div>
+          <div class="proj-foot">
+            <span class="proj-stack">Desktop UI · Productivity</span>
+            <a href="https://github.com/ugesh-ragavan/Desktop-RIP-Calender" target="_blank" rel="noopener noreferrer" class="proj-link">View Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card spotlight-card">
+          <div>
+            <div class="proj-meta">App Design</div>
+            <h3 class="proj-title">Dew Buddy</h3>
+            <p class="proj-desc">
+              Hydration and wellness companion app featuring crisp responsive UI and lightweight daily reminders.
+            </p>
+          </div>
+          <div class="proj-foot">
+            <span class="proj-stack">Interactive UI · Companion App</span>
+            <a href="https://github.com/ugesh-ragavan/Dew-Buddy" target="_blank" rel="noopener noreferrer" class="proj-link">View Repo ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── 05. CONSOLE ── -->
+    <section id="terminal" class="reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">05. Interactive Console</p>
+          <h2 class="section-title">Quick CLI Query</h2>
+        </div>
+      </div>
+
+      <div class="console-box">
+        <div class="console-top">
+          <span class="console-host">ugesh@data-node ~ zsh</span>
+          <div class="console-quick">
+            <button type="button" class="cmd-btn" onclick="execCmd('help')">help</button>
+            <button type="button" class="cmd-btn" onclick="execCmd('skills')">skills</button>
+            <button type="button" class="cmd-btn" onclick="execCmd('experience')">experience</button>
+            <button type="button" class="cmd-btn" onclick="execCmd('projects')">projects</button>
+            <button type="button" class="cmd-btn" onclick="execCmd('run')">run</button>
+            <button type="button" class="cmd-btn" onclick="execCmd('contact')">contact</button>
+            <button type="button" class="cmd-btn" onclick="execCmd('clear')">clear</button>
+          </div>
+        </div>
+
+        <div id="terminalBody" class="console-log">
+          <div>
+            <div><span class="term-prompt">ugesh@data-node:~$</span> whoami</div>
+            <div style="margin-top: 4px; color: #94a3b8;">
+              Ugesh Ragavan · Data Engineer at Cognizant (Azure, Databricks, PySpark, ADF, Delta Lake). Type <strong style="color:#fff;">help</strong> or <strong style="color:#fff;">run</strong>.
+            </div>
+          </div>
+        </div>
+
+        <form class="console-form" onsubmit="handleTerminalSubmit(event)">
+          <label for="termInput" class="term-prompt" style="font-family: var(--font-mono); font-size: 0.78rem; white-space: nowrap;">
+            ugesh@data-node:~$
+          </label>
+          <input
+            type="text"
+            id="termInput"
+            class="console-input"
+            placeholder="Try: skills, experience, run, contact..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary" style="padding: 6px 14px; font-size: 0.78rem;">Run</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── 06. CONTACT ── -->
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">06. Contact</p>
+          <h2 class="section-title">Let’s Connect</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="contact-direct">
+            <div>
+              <div class="contact-email-lbl">Direct Email</div>
+              <div class="contact-email-val">ugesh.be@gmail.com</div>
+            </div>
+            <button type="button" class="btn-secondary" style="padding: 7px 14px; font-size: 0.78rem;" onclick="copyEmail()">
+              Copy Email
+            </button>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://linkedin.com/in/ugeshr" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+              <span>LinkedIn</span>
+              <span>in/ugeshr ↗</span>
+            </a>
+            <a href="https://github.com/ugesh-ragavan" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+              <span>GitHub</span>
+              <span>@ugesh-ragavan ↗</span>
+            </a>
+            <a href="resume/Ugesh_R_DataEngineer_2026.pdf" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+              <span>2026 Data Engineer Resume</span>
+              <span>PDF ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form" action="https://formspree.io/f/xvoldvoz" method="POST">
+          <div class="field field-full">
+            <label for="inquiryType">Topic</label>
+            <select id="inquiryType" name="inquiry_type">
+              <option value="Full-Time Data Engineering Role">Full-Time Data Engineering Role</option>
+              <option value="Azure & Databricks Consulting">Azure &amp; Databricks Consulting</option>
+              <option value="Freelance Pipeline Project">Freelance Pipeline Project</option>
+              <option value="General Connect">General Connect</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="contactName">Name</label>
+            <input id="contactName" type="text" name="name" placeholder="Your name" required />
+          </div>
+
+          <div class="field">
+            <label for="contactEmail">Email</label>
+            <input id="contactEmail" type="email" name="email" placeholder="you@company.com" required />
+          </div>
+
+          <div class="field field-full">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" rows="4" placeholder="Share role details or project scope..." required></textarea>
+          </div>
+
+          <div class="form-status">
+            <button type="submit" id="contactSubmitBtn" class="btn-primary">Send Message →</button>
+            <span id="formFeedback" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2026 Ugesh Ragavan · Coimbatore, India</div>
+    <div class="footer-links">
+      <a href="/home.html">Bio Links</a>
+      <a href="main.html">Class Select</a>
+      <a href="Creator.html">Creator OS</a>
+      <a href="#hero">Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Recruiter Fast-Track Drawer -->
+  <div
+    id="recruiterDrawerOverlay"
+    class="drawer-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Recruiter Fast-Track Dossier"
+    onclick="closeDrawerOnBackdrop(event)"
+  >
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <div style="font-size: 0.74rem; color: var(--accent-soft); font-weight: 600;">Fast Track</div>
+          <h3 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: #fff;">Recruiter Summary</h3>
+        </div>
+        <button type="button" class="drawer-close" aria-label="Close drawer" onclick="toggleRecruiterDrawer()">✕</button>
+      </div>
+
+      <div class="drawer-profile">
+        <img src="../images/Ugesh/ugesh_working.jpg" alt="Ugesh Ragavan" />
+        <div>
+          <div style="font-family: var(--font-display); font-size: 1.06rem; font-weight: 700; color: #fff;">Ugesh Ragavan</div>
+          <div style="font-size: 0.82rem; color: var(--text-secondary);">Data Engineer · Cognizant</div>
+        </div>
+      </div>
+
+      <dl class="drawer-facts">
+        <div><dt class="fact-lbl">Experience</dt><dd class="fact-val" style="color: var(--success);">4+ Years</dd></div>
+        <div><dt class="fact-lbl">Cognizant DOJ</dt><dd class="fact-val">15/11/2022</dd></div>
+        <div><dt class="fact-lbl">Education</dt><dd class="fact-val">B.E. CSE (9.02)</dd></div>
+        <div><dt class="fact-lbl">DOB</dt><dd class="fact-val">30/10/2000</dd></div>
+        <div><dt class="fact-lbl">Location</dt><dd class="fact-val">Coimbatore, IN</dd></div>
+        <div><dt class="fact-lbl">Email</dt><dd class="fact-val">ugesh.be@gmail.com</dd></div>
+      </dl>
+
+      <div>
+        <div style="font-size: 0.78rem; font-weight: 600; color: #fff;">Core Stack</div>
+        <p class="drawer-stack-text">
+          Azure Databricks · Azure Data Factory · PySpark · Delta Lake · ADLS Gen2 · Spark SQL · Azure SQL · Apache Airflow · Power BI · Antigravity · Deployment &amp; CI/CD
+        </p>
+      </div>
+
+      <div class="drawer-actions">
+        <a href="resume/Ugesh_R_DataEngineer_2026.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Download 2026 Resume (PDF)
+        </a>
+        <button type="button" class="btn-secondary" onclick="copyRecruiterSummary()">
+          Copy Candidate Summary
+        </button>
+        <button type="button" class="btn-secondary" onclick="copyEmail()">
+          Copy Direct Email
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ── Toast & Clipboard ──
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyEmail() { copyText('ugesh.be@gmail.com', 'Copied: ugesh.be@gmail.com'); }
+
+    function copyRecruiterSummary() {
+      const text = [
+        'Ugesh Ragavan — Data Engineer (Associate) at Cognizant',
+        'Experience: 4+ Years (DOJ: 15/11/2022) · 35+ ETL migrations to Azure Databricks PySpark',
+        'Stack: Azure Databricks, ADF, PySpark, Delta Lake, ADLS Gen2, Spark SQL, Airflow, Power BI, Antigravity, Deployment',
+        'Education: B.E. CSE, Anna University (9.02 CGPA · Distinction)',
+        'Email: ugesh.be@gmail.com | LinkedIn: https://linkedin.com/in/ugeshr'
+      ].join('\n');
+      copyText(text, 'Candidate summary copied.');
+    }
+
+    // ── Mobile Menu & Drawer ──
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      const open = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '✕' : '☰';
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileDrawer').classList.remove('open');
+      const btn = document.getElementById('mobileMenuBtn');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = '☰';
+    }
+    function toggleRecruiterDrawer() {
+      const ov = document.getElementById('recruiterDrawerOverlay');
+      const open = ov.classList.toggle('open');
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    function closeDrawerOnBackdrop(e) {
+      if (e.target.id === 'recruiterDrawerOverlay') toggleRecruiterDrawer();
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('recruiterDrawerOverlay').classList.contains('open')) toggleRecruiterDrawer();
+        closeMobileMenu();
+      }
+    });
+
+    // ── 01. INTERACTIVE AZURE DATA PIPELINE (BANKING & INSURANCE) ──
+    const STAGE_ORDER = ['source_db', 'source_api', 'adf', 'bronze', 'silver', 'gold', 'powerbi', 'datascience'];
+    let currentStage = 'silver';
+    let workbenchTab = 'data';
+    let pipelineRunning = false;
+
+    const PIPELINE_DATA = {
+      rawTotal: 21160,
+      sqlRows: 14820,
+      apiRows: 6340,
+      flaggedRows: 480,
+      goldLabel: '4 LoB marts',
+      rawHeaders: ['claim_id', 'policy_no', 'lob', 'claim_amt', 'status_flag'],
+      rawRows: [
+        ['CLM-8841', 'POL-40192', 'Auto', '$4,250.00', 'valid'],
+        ['CLM-8841', 'POL-40192', 'Auto', '$4,250.00', 'duplicate'],
+        ['CLM-8842', 'POL-77810', 'Health', '$11,800.00', 'pii_unmasked'],
+        ['CLM-8843', 'POL-55201', 'Commercial', 'NULL', 'quarantine'],
+        ['CLM-8844', 'POL-91044', 'Life', '$25,000.00', 'valid']
+      ],
+      silverHeaders: ['claim_id', 'policy_hash', 'lob', 'claim_usd', 'merge_action'],
+      silverRows: [
+        ['CLM-8841', 'sha256:9f2a…', 'AUTO', '4,250.00', 'UPSERT (deduped)'],
+        ['CLM-8842', 'sha256:4c8e…', 'HEALTH', '11,800.00', 'PII MASKED'],
+        ['CLM-8844', 'sha256:7d1b…', 'LIFE', '25,000.00', 'INSERT'],
+        ['CLM-8845', 'sha256:2a6c…', 'COMMERCIAL', '18,400.00', 'INSERT']
+      ],
+      goldHeaders: ['line_of_business', 'active_policies', 'claims_paid', 'loss_ratio'],
+      goldRows: [
+        ['AUTO', '6,420', '$1.84M', '61.2%'],
+        ['HEALTH', '4,890', '$2.41M', '74.5%'],
+        ['COMMERCIAL', '2,110', '$1.52M', '53.8%'],
+        ['LIFE', '1,400', '$0.94M', '41.0%']
+      ],
+      biBars: [
+        { label: 'HEALTH', pct: 92, val: '$2.41M · 74.5%' },
+        { label: 'AUTO', pct: 76, val: '$1.84M · 61.2%' },
+        { label: 'COMMERCIAL', pct: 64, val: '$1.52M · 53.8%' },
+        { label: 'LIFE', pct: 44, val: '$0.94M · 41.0%' }
+      ],
+      dsHeaders: ['claim_id', 'lob', 'fraud_prob', 'risk_tier', 'model_action'],
+      dsRows: [
+        ['CLM-8841', 'AUTO', '0.07', 'Low', 'Auto-Approve'],
+        ['CLM-8842', 'HEALTH', '0.14', 'Low', 'Standard Audit'],
+        ['CLM-8845', 'COMMERCIAL', '0.78', 'High', 'Flag SIU Review'],
+        ['CLM-8844', 'LIFE', '0.05', 'Low', 'Auto-Approve']
+      ]
+    };
+
+    const STAGE_META = {
+      source_db: {
+        meta: 'Sources · Core Banking & Policy Ledger',
+        title: '01. Core Banking & Policy DB',
+        desc: 'Extracts incremental policy snapshots, premiums, and account ledger updates using watermark timestamps from Azure SQL.',
+        file: 'policy_incremental.sql',
+        specs: [
+          { lbl: 'Source', val: 'Azure SQL / Core Policy DB' },
+          { lbl: 'Load Mode', val: 'Watermark Incremental' },
+          { lbl: 'Compliance', val: 'TLS 1.3 + Key Vault' },
+          { lbl: 'Schedule', val: 'Hourly / EOD Batch' }
+        ],
+        code: `SELECT policy_no, customer_id, lob, premium_usd, updated_at\nFROM core.policy_ledger\nWHERE updated_at >= '@{pipeline().parameters.window_start}'\n  AND updated_at <  '@{pipeline().parameters.window_end}';`
+      },
+      source_api: {
+        meta: 'Sources · Claims & KYC Gateway',
+        title: '02. Claims & KYC Event API',
+        desc: 'Ingests real-time insurance claim submissions, adjuster updates, and KYC verification payloads via REST API micro-batches.',
+        file: 'claim_event.json',
+        specs: [
+          { lbl: 'Format', val: 'JSON / REST Payloads' },
+          { lbl: 'Domain', val: 'Claims & Underwriting' },
+          { lbl: 'Compression', val: 'Snappy Columnar' },
+          { lbl: 'Schema', val: 'Auto-Evolution' }
+        ],
+        code: `{\n  "claim_id": "CLM-8841",\n  "policy_no": "POL-40192",\n  "lob": "AUTO",\n  "claim_amount_usd": 4250.00,\n  "submitted_at": "2026-08-14T10:01:00Z"\n}`
+      },
+      adf: {
+        meta: 'Orchestration · Azure Data Factory & Airflow',
+        title: '03. ADF & Airflow Orchestrator',
+        desc: 'Orchestrates metadata-driven ingestion, triggers Databricks clusters, tracks SLA audit logs, and handles retries.',
+        file: 'adf_bank_pipeline.json',
+        specs: [
+          { lbl: 'Orchestrator', val: 'ADF / Apache Airflow' },
+          { lbl: 'Retries', val: '3x Exponential Backoff' },
+          { lbl: 'Parameters', val: 'Dynamic Policy Metadata' },
+          { lbl: 'Audit', val: 'SLA & Failure Webhook' }
+        ],
+        code: `{\n  "name": "Run_Insurance_Medallion_ETL",\n  "activities": [\n    { "name": "Copy_Policy_Claims_Bronze", "type": "Copy", "policy": { "retry": 3 } },\n    { "name": "Databricks_Silver_PII_Merge", "type": "DatabricksNotebook" }\n  ]\n}`
+      },
+      bronze: {
+        meta: 'Medallion · Bronze Layer (ADLS Gen2)',
+        title: '04. Bronze — ADLS Gen2 Raw Landing',
+        desc: 'Persists raw banking transactions, policy snapshots, and claim JSONs immutably in date-partitioned Parquet/Delta for regulatory audit.',
+        file: 'bronze_adls_layout.txt',
+        specs: [
+          { lbl: 'Storage', val: 'ADLS Gen2 Hot Tier' },
+          { lbl: 'Governance', val: 'Immutable Audit Trail' },
+          { lbl: 'Format', val: 'Parquet / Delta Lake' },
+          { lbl: 'Partition', val: 'lob / year / month / day' }
+        ],
+        code: `abfss://bronze@insurancelakeadls.dfs.core.windows.net/claims/\n  └── year=2026/month=08/day=14/part-00000-snappy.parquet\n# Raw policy & claim events preserved untouched for compliance replay`
+      },
+      silver: {
+        meta: 'Medallion · Silver Layer (Databricks PySpark)',
+        title: '05. Silver — Databricks PySpark Refinery',
+        desc: 'Tokenizes sensitive policyholder PII (SHA-256), quarantines null/invalid claims, deduplicates keys, and executes ACID Delta MERGE.',
+        file: 'silver_claims_merge.py',
+        specs: [
+          { lbl: 'Engine', val: 'Azure Databricks PySpark' },
+          { lbl: 'Compliance', val: 'SHA-256 PII Masking' },
+          { lbl: 'Quality', val: 'Dedupe + Null Quarantine' },
+          { lbl: 'Table', val: 'Delta Lake (ACID + Z-Order)' }
+        ],
+        code: `from delta.tables import DeltaTable\nfrom pyspark.sql.functions import col, sha2\n\nclean_df = (\n    bronze_df.dropDuplicates(["claim_id"])\n    .filter(col("claim_amt").isNotNull() & (col("claim_amt") > 0))\n    .withColumn("policy_hash", sha2(col("policy_no"), 256))\n)\n\nDeltaTable.forPath(spark, silver_path).alias("t").merge(\n    clean_df.alias("s"), "t.claim_id = s.claim_id"\n).whenMatchedUpdateAll().whenNotMatchedInsertAll().execute()`
+      },
+      gold: {
+        meta: 'Medallion · Gold Layer (Curated Star Marts)',
+        title: '06. Gold — Curated Star Schema Marts',
+        desc: 'Aggregates conformed claims and policy tables into Line-of-Business Star Schema marts computing loss ratios and reserve metrics.',
+        file: 'gold_loss_ratio.sql',
+        specs: [
+          { lbl: 'Model', val: 'Star Schema (Fact & Dim)' },
+          { lbl: 'Engine', val: 'Databricks SQL / Azure SQL' },
+          { lbl: 'Metrics', val: 'Loss Ratio & Claims Paid' },
+          { lbl: 'Consumers', val: 'BI & Data Science' }
+        ],
+        code: `CREATE OR REPLACE TABLE gold.fact_claims_lob\nUSING DELTA AS\nSELECT\n  lob AS line_of_business,\n  COUNT(DISTINCT policy_hash) AS active_policies,\n  SUM(claim_usd)              AS claims_paid,\n  ROUND(SUM(claim_usd) / SUM(earned_premium) * 100, 1) AS loss_ratio_pct\nFROM silver.curated_claims\nGROUP BY lob;`
+      },
+      powerbi: {
+        meta: 'Serving · BI — Data Visualization',
+        title: '07. BI — Data Visualization',
+        desc: 'Delivers executive Power BI Direct Lake dashboards tracking Loss Ratios, Claims Paid, and Policy Growth across every Line of Business.',
+        file: 'loss_ratio_kpi.dax',
+        specs: [
+          { lbl: 'BI Tool', val: 'Microsoft Power BI' },
+          { lbl: 'Mode', val: 'Direct Lake Semantic' },
+          { lbl: 'Measures', val: 'Loss Ratio & Premium DAX' },
+          { lbl: 'Audience', val: 'Actuaries & Executives' }
+        ],
+        code: `Portfolio Loss Ratio % =\nDIVIDE(\n    SUM('fact_claims_lob'[claims_paid]),\n    SUM('fact_claims_lob'[earned_premium]),\n    0\n)`
+      },
+      datascience: {
+        meta: 'Serving · Data Science Team',
+        title: '08. Data Science Team (Fraud & Risk ML)',
+        desc: 'Consumes curated Gold & Silver Delta features via Databricks Feature Store and MLflow to score claim fraud probability and underwriting risk.',
+        file: 'ds_fraud_scoring.py',
+        specs: [
+          { lbl: 'Platform', val: 'Databricks ML & Notebooks' },
+          { lbl: 'Registry', val: 'Feature Store + MLflow' },
+          { lbl: 'Models', val: 'Fraud & Underwriting Risk' },
+          { lbl: 'Output', val: 'SIU Review Queue Table' }
+        ],
+        code: `import mlflow\n\nclaims_df = spark.table("silver.curated_claims")\nfraud_udf = mlflow.pyfunc.spark_udf(spark, "models:/claims_fraud_xgb/Production")\n\nscored = claims_df.withColumn("fraud_prob", fraud_udf("lob", "claim_usd", "tenure_days"))\nscored.write.mode("overwrite").saveAsTable("gold.claims_fraud_scores")`
+      }
+    };
+
+    function fmtNum(n) {
+      return Number(n).toLocaleString('en-US');
+    }
+
+    function updateTelemetryCounts() {
+      const d = PIPELINE_DATA;
+      const clean = d.rawTotal - d.flaggedRows;
+      document.getElementById('teleIn').textContent = fmtNum(d.rawTotal) + ' rows';
+      document.getElementById('teleDropped').textContent = fmtNum(d.flaggedRows) + ' flagged';
+      document.getElementById('teleOut').textContent = d.goldLabel;
+
+      document.getElementById('cnt-source_db').textContent = fmtNum(d.sqlRows) + ' rows';
+      document.getElementById('cnt-source_api').textContent = fmtNum(d.apiRows) + ' claims';
+      document.getElementById('cnt-adf').textContent = fmtNum(d.rawTotal) + ' rows';
+      document.getElementById('cnt-bronze').textContent = fmtNum(d.rawTotal) + ' raw';
+      document.getElementById('cnt-silver').textContent = fmtNum(clean) + ' clean';
+      document.getElementById('cnt-gold').textContent = d.goldLabel;
+      document.getElementById('cnt-powerbi').textContent = 'Loss KPIs';
+      document.getElementById('cnt-datascience').textContent = 'Risk Scores';
+    }
+
+    function renderDataPreview() {
+      const d = PIPELINE_DATA;
+      const wrap = document.getElementById('paneData');
+
+      if (currentStage === 'powerbi') {
+        const barsHtml = d.biBars.map((b) => `
+          <div class="kpi-bar-row">
+            <span style="color:#e2e8f0;">${b.label}</span>
+            <div class="kpi-track"><div class="kpi-fill" style="width:${b.pct}%;"></div></div>
+            <span style="text-align:right; color:var(--accent-soft); white-space:nowrap;">${b.val}</span>
+          </div>
+        `).join('');
+        wrap.innerHTML = `
+          <div class="preview-note">
+            <span>BI — Data Visualization: Power BI Direct Lake · Claims Paid &amp; Loss Ratio by Line of Business</span>
+            <span style="color:var(--success); font-family:var(--font-mono);">Refreshed</span>
+          </div>
+          <div class="kpi-bars">${barsHtml}</div>
+        `;
+        return;
+      }
+
+      let headers = [];
+      let rows = [];
+      let note = '';
+
+      if (currentStage === 'source_db' || currentStage === 'source_api' || currentStage === 'adf' || currentStage === 'bronze') {
+        headers = d.rawHeaders;
+        rows = d.rawRows;
+        note = 'Raw banking & insurance claim events landed untouched in Bronze for full regulatory audit.';
+      } else if (currentStage === 'silver') {
+        headers = d.silverHeaders;
+        rows = d.silverRows;
+        note = `Databricks PySpark masked PII, deduped keys & quarantined ${fmtNum(d.flaggedRows)} flagged records via Delta ACID.`;
+      } else if (currentStage === 'gold') {
+        headers = d.goldHeaders;
+        rows = d.goldRows;
+        note = 'Curated Line-of-Business Star Schema powering both BI — Data Visualization and Data Science.';
+      } else {
+        headers = d.dsHeaders;
+        rows = d.dsRows;
+        note = 'Data Science Team batch fraud probability & SIU review flags generated from Gold Delta features.';
+      }
+
+      const ths = headers.map((h) => `<th>${h}</th>`).join('');
+      const trs = rows.map((r) => {
+        const isFlagged = r.some((cell) => ['duplicate', 'pii_unmasked', 'quarantine', 'NULL', 'High', 'Flag SIU Review'].includes(cell));
+        return `<tr class="${isFlagged ? 'row-dirty' : 'row-clean'}">${r.map((c) => `<td>${c}</td>`).join('')}</tr>`;
+      }).join('');
+
+      wrap.innerHTML = `
+        <div class="preview-note">
+          <span>${note}</span>
+          <span style="font-family:var(--font-mono); color:var(--text-muted);">${rows.length} sample rows</span>
+        </div>
+        <table class="preview-table">
+          <thead><tr>${ths}</tr></thead>
+          <tbody>${trs}</tbody>
+        </table>
+      `;
+    }
+
+    function selectStage(stageId) {
+      currentStage = stageId;
+      const meta = STAGE_META[stageId];
+      if (!meta) return;
+
+      document.querySelectorAll('.node-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-node') === stageId;
+        btn.classList.toggle('active', active);
+        const stateEl = btn.querySelector('.node-state');
+        if (stateEl && !btn.classList.contains('done')) {
+          stateEl.textContent = active ? 'Active' : '';
+        }
+      });
+
+      document.querySelectorAll('.scrub-dot').forEach((dot) => {
+        dot.classList.toggle('active', dot.getAttribute('data-scrub') === stageId);
+      });
+
+      document.getElementById('inspectMeta').textContent = meta.meta;
+      document.getElementById('inspectTitle').textContent = meta.title;
+      document.getElementById('inspectDesc').textContent = meta.desc;
+      document.getElementById('inspectFile').textContent = meta.file;
+      document.getElementById('inspectCode').textContent = meta.code;
+      document.getElementById('teleStatus').textContent = 'Inspecting ' + meta.title.split('. ')[1];
+
+      const specs = document.getElementById('inspectSpecs');
+      specs.innerHTML = meta.specs.map((s) => `<div><dt class="spec-dt">${s.lbl}</dt><dd class="spec-dd">${s.val}</dd></div>`).join('');
+
+      renderDataPreview();
+    }
+
+    function setWorkbenchTab(tab) {
+      workbenchTab = tab;
+      document.getElementById('tabData').classList.toggle('active', tab === 'data');
+      document.getElementById('tabCode').classList.toggle('active', tab === 'code');
+      document.getElementById('paneData').style.display = tab === 'data' ? 'block' : 'none';
+      document.getElementById('paneCode').style.display = tab === 'code' ? 'block' : 'none';
+    }
+
+    function stepNextNode() {
+      const idx = STAGE_ORDER.indexOf(currentStage);
+      const next = STAGE_ORDER[(idx + 1) % STAGE_ORDER.length];
+      selectStage(next);
+    }
+
+    function animatePacketAlong(pathId, circleId, durationMs) {
+      const path = document.getElementById(pathId);
+      const dot = document.getElementById(circleId);
+      if (!path || !dot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const len = path.getTotalLength();
+      const start = performance.now();
+      dot.setAttribute('opacity', '1');
+
+      function frame(now) {
+        const t = Math.min(1, (now - start) / durationMs);
+        const pt = path.getPointAtLength(t * len);
+        dot.setAttribute('cx', pt.x);
+        dot.setAttribute('cy', pt.y);
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          dot.setAttribute('opacity', '0');
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function runFullPipeline() {
+      if (pipelineRunning) return;
+      pipelineRunning = true;
+      const btn = document.getElementById('runPipelineBtn');
+      btn.disabled = true;
+      btn.textContent = 'Running...';
+
+      document.querySelectorAll('.node-btn').forEach((n) => {
+        n.classList.remove('done', 'running');
+        const st = n.querySelector('.node-state');
+        if (st) st.textContent = '';
+      });
+      document.querySelectorAll('.scrub-dot').forEach((dot) => dot.classList.remove('done'));
+
+      const stepMs = 330;
+      animatePacketAlong('pathTop', 'packetTop', stepMs * STAGE_ORDER.length);
+      setTimeout(() => animatePacketAlong('pathBot', 'packetBot', stepMs * STAGE_ORDER.length * 0.92), 160);
+
+      STAGE_ORDER.forEach((stageId, i) => {
+        setTimeout(() => {
+          selectStage(stageId);
+          const el = document.querySelector(`.node-btn[data-node="${stageId}"]`);
+          const scrub = document.querySelector(`.scrub-dot[data-scrub="${stageId}"]`);
+          if (el) {
+            el.classList.add('running');
+            const st = el.querySelector('.node-state');
+            if (st) st.textContent = 'Running';
+            setTimeout(() => {
+              el.classList.remove('running');
+              el.classList.add('done');
+              if (scrub) scrub.classList.add('done');
+              if (st) st.textContent = 'Done';
+            }, stepMs - 50);
+          }
+
+          if (i === STAGE_ORDER.length - 1) {
+            setTimeout(() => {
+              pipelineRunning = false;
+              btn.disabled = false;
+              btn.textContent = 'Run Pipeline';
+              document.getElementById('teleStatus').textContent = 'Completed · All 8 Stages';
+              const d = PIPELINE_DATA;
+              if (typeof spawnAmbientRipple === 'function') spawnAmbientRipple(window.innerWidth * 0.5, window.innerHeight * 0.45);
+              showToast(`Pipeline complete: ${fmtNum(d.rawTotal - d.flaggedRows)} clean banking/insurance rows served to BI & Data Science.`);
+            }, stepMs);
+          }
+        }, i * stepMs);
+      });
+    }
+
+    function copyInspectCode() {
+      const code = document.getElementById('inspectCode').textContent || '';
+      const btn = document.getElementById('copyCodeBtn');
+      copyText(code, 'Code snippet copied.');
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy Code'; }, 1600);
+    }
+
+    updateTelemetryCounts();
+    selectStage('silver');
+
+    // ── 02. Interactive 3D Skills Sphere (Includes Antigravity & Deployment) ──
+    let activeDomain = 'all';
+    function setSkillDomain(domain, btn) {
+      activeDomain = domain;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.querySelectorAll('.domain-panel').forEach((panel) => {
+        const match = domain !== 'all' && panel.getAttribute('data-domain') === domain;
+        panel.classList.toggle('highlighted', match);
+        panel.style.opacity = domain === 'all' || match ? '1' : '0.48';
+      });
+    }
+
+    const skillsCanvas = document.getElementById('skillsCanvas');
+    const sCtx = skillsCanvas.getContext('2d');
+    const sphereWrap = document.getElementById('sphereContainer');
+    const sphereHintEl = document.getElementById('sphereHint');
+    const sphereStatusEl = document.getElementById('sphereStatus');
+    let sw = 0, sh = 0;
+
+    function resizeSphere() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sw = sphereWrap.clientWidth;
+      sh = sphereWrap.clientHeight;
+      skillsCanvas.width = Math.floor(sw * dpr);
+      skillsCanvas.height = Math.floor(sh * dpr);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeSphere();
+    window.addEventListener('resize', resizeSphere);
+
+    const sphereSkills = [
+      { text: 'Azure Databricks', domain: 'azure', note: 'Lakehouse compute, PySpark jobs & Unity Catalog' },
+      { text: 'Azure Data Factory', domain: 'azure', note: 'Metadata-driven orchestration & incremental ingestion' },
+      { text: 'ADLS Gen2', domain: 'azure', note: 'Hierarchical Medallion storage (Bronze/Silver/Gold)' },
+      { text: 'Azure SQL', domain: 'azure', note: 'Core policy ledger & curated serving warehouse' },
+      { text: 'Deployment', domain: 'azure', note: 'CI/CD releases, automated pipelines & prod rollouts' },
+      { text: 'Key Vault', domain: 'azure', note: 'Secret management, TLS & compliance governance' },
+      { text: 'PySpark', domain: 'spark', note: 'Distributed ETL, PII masking & schema validation' },
+      { text: 'Delta Lake', domain: 'spark', note: 'ACID MERGE upserts, time travel & Z-Ordering' },
+      { text: 'Spark SQL', domain: 'spark', note: 'Star-schema aggregations & query tuning' },
+      { text: 'Python 3.x', domain: 'spark', note: 'Data engineering automation & tooling' },
+      { text: 'Apache Airflow', domain: 'spark', note: 'DAG scheduling, retries & pipeline monitoring' },
+      { text: 'Medallion ETL', domain: 'spark', note: 'Bronze → Silver → Gold banking & insurance flow' },
+      { text: 'Power BI', domain: 'bi', note: 'Direct Lake semantic models & executive DAX KPIs' },
+      { text: 'Antigravity', domain: 'bi', note: 'Agentic AI development & accelerated engineering' },
+      { text: 'GenAI Workflows', domain: 'bi', note: 'LLM-assisted data workflows & smart automation' },
+      { text: 'Prompt Eng', domain: 'bi', note: 'Structured prompting for reliable AI outputs' },
+      { text: 'Git & CI/CD', domain: 'bi', note: 'Version control, branching & release automation' }
+    ];
+
+    const sphereR = Math.min(sw, sh) * 0.36 || 132;
+    const sphereNodes = sphereSkills.map((item, i) => {
+      const phi = Math.acos(-1 + (2 * i + 1) / sphereSkills.length);
+      const theta = Math.sqrt(sphereSkills.length * Math.PI) * phi;
+      return {
+        ...item,
+        x: sphereR * Math.cos(theta) * Math.sin(phi),
+        y: sphereR * Math.sin(theta) * Math.sin(phi),
+        z: sphereR * Math.cos(phi),
+        px: 0,
+        py: 0,
+        scale: 1
+      };
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let rotX = reducedMotion ? 0 : 0.0022;
+    let rotY = reducedMotion ? 0 : 0.0038;
+    let dragging = false, movedDist = 0, lastX = 0, lastY = 0;
+    let hoveredNode = null, selectedSphereNode = null, pulseRing = 0;
+
+    function boostSphereSpin() {
+      rotY = 0.045;
+      rotX = (Math.random() - 0.5) * 0.035;
+      pulseRing = 1;
+      if (sphereStatusEl) sphereStatusEl.textContent = 'Antigravity Boost Active ✦';
+      setTimeout(() => {
+        if (sphereStatusEl) sphereStatusEl.textContent = `${sphereSkills.length} Nodes · Interactive 3D`;
+      }, 1800);
+    }
+
+    function findSphereHit(clientX, clientY) {
+      const rect = skillsCanvas.getBoundingClientRect();
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+      let best = null;
+      let bestDist = 44;
+      for (let i = 0; i < sphereNodes.length; i++) {
+        const n = sphereNodes[i];
+        const d = Math.hypot(mx - n.px, my - n.py);
+        if (d < bestDist) {
+          bestDist = d;
+          best = n;
+        }
+      }
+      return best;
+    }
+
+    skillsCanvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      movedDist = 0;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    skillsCanvas.addEventListener('pointermove', (e) => {
+      if (!dragging) {
+        hoveredNode = findSphereHit(e.clientX, e.clientY);
+        skillsCanvas.style.cursor = hoveredNode ? 'pointer' : 'grab';
+      }
+    });
+
+    skillsCanvas.addEventListener('pointerleave', () => { hoveredNode = null; });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      movedDist += Math.hypot(dx, dy);
+      rotY = dx * 0.0048;
+      rotX = -dy * 0.0048;
+      lastX = e.clientX; lastY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (dragging && movedDist < 6) {
+        const hit = findSphereHit(e.clientX, e.clientY);
+        if (hit) {
+          selectedSphereNode = hit;
+          pulseRing = 1;
+          if (sphereHintEl) sphereHintEl.textContent = `${hit.text} — ${hit.note}`;
+          document.querySelectorAll('.domain-panel').forEach((panel) => {
+            const match = panel.getAttribute('data-domain') === hit.domain;
+            panel.classList.toggle('highlighted', match);
+            panel.style.opacity = match ? '1' : '0.62';
+          });
+        }
+      }
+      dragging = false;
+    });
+
+    function drawSphere() {
+      sCtx.clearRect(0, 0, sw, sh);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+
+      sphereNodes.forEach((n) => {
+        const x1 = n.x * cosY - n.z * sinY;
+        const z1 = n.z * cosY + n.x * sinY;
+        const y1 = n.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + n.y * sinX;
+        n.x = x1; n.y = y1; n.z = z2;
+        n.scale = 430 / (430 - n.z);
+        n.px = sw / 2 + n.x * n.scale;
+        n.py = sh / 2 + n.y * n.scale;
+      });
+
+      // Outer wireframe orbit rings
+      sCtx.beginPath();
+      sCtx.arc(sw / 2, sh / 2, sphereR * 1.05, 0, Math.PI * 2);
+      sCtx.strokeStyle = 'rgba(56, 189, 248, 0.1)';
+      sCtx.lineWidth = 1;
+      sCtx.stroke();
+
+      if (pulseRing > 0.01) {
+        sCtx.beginPath();
+        sCtx.arc(sw / 2, sh / 2, sphereR * (1.05 + (1 - pulseRing) * 0.45), 0, Math.PI * 2);
+        sCtx.strokeStyle = `rgba(56, 189, 248, ${pulseRing * 0.45})`;
+        sCtx.lineWidth = 1.5;
+        sCtx.stroke();
+        pulseRing *= 0.93;
+      }
+
+      // Subtle constellation lines between close front nodes
+      for (let i = 0; i < sphereNodes.length; i++) {
+        for (let j = i + 1; j < sphereNodes.length; j++) {
+          const a = sphereNodes[i], b = sphereNodes[j];
+          if (a.z < -20 || b.z < -20) continue;
+          const dist = Math.hypot(a.px - b.px, a.py - b.py);
+          if (dist < 88) {
+            sCtx.beginPath();
+            sCtx.moveTo(a.px, a.py);
+            sCtx.lineTo(b.px, b.py);
+            sCtx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 88) * 0.12})`;
+            sCtx.lineWidth = 0.8;
+            sCtx.stroke();
+          }
+        }
+      }
+
+      [...sphereNodes].sort((a, b) => a.z - b.z).forEach((n) => {
+        const alpha = Math.max(0.22, Math.min(1, (n.z + sphereR) / (2 * sphereR) + 0.22));
+        const match = activeDomain === 'all' || n.domain === activeDomain;
+        const isFocus = n === hoveredNode || n === selectedSphereNode;
+
+        if (isFocus) {
+          sCtx.beginPath();
+          sCtx.arc(n.px, n.py - 14 * n.scale, 3.5, 0, Math.PI * 2);
+          sCtx.fillStyle = '#38bdf8';
+          sCtx.fill();
+        }
+
+        sCtx.font = `${isFocus || match ? 600 : 400} ${Math.round((isFocus ? 13.5 : 12) * n.scale)}px "JetBrains Mono", monospace`;
+        sCtx.textAlign = 'center';
+        sCtx.textBaseline = 'middle';
+        sCtx.fillStyle =
+          isFocus
+            ? '#38bdf8'
+            : activeDomain !== 'all' && match
+              ? `rgba(56, 189, 248, ${alpha})`
+              : `rgba(244, 246, 250, ${match ? alpha : alpha * 0.28})`;
+        sCtx.fillText(n.text, n.px, n.py);
+      });
+
+      if (!dragging && !reducedMotion) {
+        rotX += (0.0018 - rotX) * 0.03;
+        rotY += (0.0034 - rotY) * 0.03;
+      } else if (!dragging && reducedMotion) {
+        rotX *= 0.9; rotY *= 0.9;
+      }
+      requestAnimationFrame(drawSphere);
+    }
+    drawSphere();
+
+    // ── 05. Console ──
+    const termBody = document.getElementById('terminalBody');
+    const termInput = document.getElementById('termInput');
+    const cmdHistory = [];
+    let cmdHistoryIdx = 0;
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    const COMMANDS = {
+      help: 'Commands: whoami · skills · domain · experience · projects · run · antigravity · contact · clear',
+      whoami: 'Ugesh Ragavan — Data Engineer (4+ Yrs) at Cognizant · Azure, Databricks, PySpark, ADF, Delta Lake & Power BI',
+      domain: 'Banking & Insurance Lakehouse · Policy Ledgers, Claims Ingestion, PII Masking, Loss Ratio Marts & Fraud ML',
+      skills: 'Azure & Ops: Databricks, ADF, ADLS Gen2, Azure SQL, Deployment\nData: PySpark, Python, Spark SQL, Delta Lake, Apache Airflow\nBI & AI: Power BI, Antigravity, GenAI Workflows, Git & CI/CD',
+      experience: 'Cognizant (Jul 2022–Present · 4+ Yrs) · Data Engineer – Associate · 35+ Informatica/SSIS → Databricks PySpark migrations\nThe Reciprocal Solutions (2021–2022) · Junior Developer Intern',
+      projects: '1. azure-medallion-lakehouse-pipeline\n2. End-to-End-Azure-DE-Project\n3. Desktop-RIP-Calender\n4. Dew-Buddy',
+      contact: 'Email: ugesh.be@gmail.com | LinkedIn: https://linkedin.com/in/ugeshr | GitHub: https://github.com/ugesh-ragavan',
+      ping: 'PONG ✦ Azure Databricks cluster warm · Latency 14ms'
+    };
+
+    function execCmd(raw) {
+      const cleaned = String(raw || '').trim();
+      if (!cleaned) return;
+      cmdHistory.push(cleaned);
+      cmdHistoryIdx = cmdHistory.length;
+      const lower = cleaned.toLowerCase();
+
+      if (lower === 'clear') { termBody.innerHTML = ''; return; }
+
+      let response = COMMANDS[lower];
+      if (lower === 'run' || lower === 'burst') {
+        response = 'Launching Banking & Insurance Azure Data Pipeline across all 8 stages...';
+        document.getElementById('workflow').scrollIntoView({ behavior: 'smooth' });
+        runFullPipeline();
+      } else if (lower === 'antigravity') {
+        response = 'Zero-G engaged ✦ Boosting 3D Skills Sphere velocity...';
+        document.getElementById('skills').scrollIntoView({ behavior: 'smooth' });
+        boostSphereSpin();
+      } else if (!response) {
+        response = `Unknown command "${cleaned}". Type "help" for options.`;
+      }
+
+      const block = document.createElement('div');
+      block.innerHTML = `<div><span class="term-prompt">ugesh@data-node:~$</span> ${escapeHtml(cleaned)}</div><div style="margin-top:4px; white-space:pre-line; color:#94a3b8;">${escapeHtml(response)}</div>`;
+      termBody.appendChild(block);
+      termBody.scrollTop = termBody.scrollHeight;
+    }
+
+    function handleTerminalSubmit(e) {
+      e.preventDefault();
+      execCmd(termInput.value);
+      termInput.value = '';
+    }
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && cmdHistory.length) {
+        e.preventDefault();
+        cmdHistoryIdx = Math.max(0, cmdHistoryIdx - 1);
+        termInput.value = cmdHistory[cmdHistoryIdx] || '';
+      } else if (e.key === 'ArrowDown' && cmdHistory.length) {
+        e.preventDefault();
+        cmdHistoryIdx = Math.min(cmdHistory.length, cmdHistoryIdx + 1);
+        termInput.value = cmdHistory[cmdHistoryIdx] || '';
+      }
+    });
+
+    // ── 06. Async Contact Form ──
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('contactSubmitBtn');
+      const feedback = document.getElementById('formFeedback');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      feedback.textContent = '';
+
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' }
+        });
+        if (res.ok) {
+          contactForm.reset();
+          feedback.style.color = 'var(--success)';
+          feedback.textContent = 'Message sent. Thank you.';
+          showToast('Message delivered.');
+        } else {
+          feedback.style.color = 'var(--danger)';
+          feedback.textContent = 'Could not send — please email ugesh.be@gmail.com.';
+        }
+      } catch (err) {
+        feedback.style.color = 'var(--danger)';
+        feedback.textContent = 'Network issue — email ugesh.be@gmail.com directly.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Message →';
+      }
+    });
+
+    // ── Tactile Interactive Effects: Cursor Spotlight, Portrait Tilt, Scroll Reveals & Count-Up ──
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      }, { passive: true });
+    });
+
+    const heroPortrait = document.getElementById('heroPortrait');
+    if (heroPortrait && !reducedMotion) {
+      heroPortrait.addEventListener('pointermove', (e) => {
+        const rect = heroPortrait.getBoundingClientRect();
+        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
+        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+        heroPortrait.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      heroPortrait.addEventListener('pointerleave', () => {
+        heroPortrait.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    // Smooth Scroll Reveals
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach((el) => obs.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('in-view'));
+    }
+
+    // Count-Up Metrics Animation
+    if (!reducedMotion) {
+      document.querySelectorAll('[data-count-target]').forEach((el) => {
+        const target = parseFloat(el.getAttribute('data-count-target'));
+        const decimals = parseInt(el.getAttribute('data-count-decimals') || '0', 10);
+        const suffix = el.getAttribute('data-count-suffix') || '';
+        const dur = 900;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = (target * eased).toFixed(decimals);
+          el.textContent = val + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    // ── Scroll Progress & Active Nav ──
+    const progressEl = document.getElementById('scrollProgress');
+    const navLinks = document.querySelectorAll('nav.topbar-nav a');
+    const trackedSections = ['workflow', 'skills', 'experience', 'projects', 'contact'];
+
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = (maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0) + '%';
+      let current = 'workflow';
+      trackedSections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 180) current = id;
+      });
+      navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    }, { passive: true });
+
+    // ── Interactive Constellation & Click-Ripple Backdrop ──
+    let spawnAmbientRipple = () => {};
+    if (!reducedMotion) {
+      const aCanvas = document.getElementById('ambient-canvas');
+      const aCtx = aCanvas.getContext('2d');
+      let aw = 0, ah = 0;
+      const pointer = { x: -9999, y: -9999 };
+      const ripples = [];
+
+      function resizeAmbient() { aw = aCanvas.width = window.innerWidth; ah = aCanvas.height = window.innerHeight; }
+      resizeAmbient();
+      window.addEventListener('resize', resizeAmbient);
+      window.addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+      window.addEventListener('pointerleave', () => { pointer.x = -9999; pointer.y = -9999; });
+
+      spawnAmbientRipple = (x, y) => {
+        ripples.push({ x, y, r: 8, alpha: 0.45 });
+      };
+
+      window.addEventListener('click', (e) => {
+        if (e.target.closest('button, a, input, select, textarea')) return;
+        spawnAmbientRipple(e.clientX, e.clientY);
+      }, { passive: true });
+
+      const pts = Array.from({ length: 34 }, () => ({
+        x: Math.random() * aw, y: Math.random() * ah,
+        vx: (Math.random() - 0.5) * 0.24, vy: (Math.random() - 0.5) * 0.24,
+        r: 1.1 + Math.random() * 1.2
+      }));
+
+      function drawAmbient() {
+        aCtx.clearRect(0, 0, aw, ah);
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 4.2;
+          rp.alpha *= 0.94;
+          aCtx.beginPath();
+          aCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          aCtx.strokeStyle = `rgba(56, 189, 248, ${rp.alpha})`;
+          aCtx.lineWidth = 1.2;
+          aCtx.stroke();
+          if (rp.alpha < 0.015) ripples.splice(i, 1);
+        }
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          p.x = (p.x + p.vx + aw) % aw;
+          p.y = (p.y + p.vy + ah) % ah;
+          const dp = Math.hypot(pointer.x - p.x, pointer.y - p.y);
+          if (dp < 175) {
+            aCtx.beginPath();
+            aCtx.moveTo(p.x, p.y);
+            aCtx.lineTo(pointer.x, pointer.y);
+            aCtx.strokeStyle = `rgba(56, 189, 248, ${(1 - dp / 175) * 0.22})`;
+            aCtx.lineWidth = 1;
+            aCtx.stroke();
+          }
+          aCtx.beginPath();
+          aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          aCtx.fillStyle = 'rgba(148, 163, 184, 0.24)';
+          aCtx.fill();
+        }
+        requestAnimationFrame(drawAmbient);
+      }
+      drawAmbient();
+    }
+  </script>
+</body>
+</html>
